@@ -1,0 +1,12 @@
+/* Shared transparent pixel-art identity. */
+a.brand.brand-art{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;max-width:100%;letter-spacing:normal;line-height:1;text-decoration:none;min-width:0}
+.brand-art .brand-globe{display:block;width:auto;height:48px;object-fit:contain;flex:none}
+.brand-art .brand-banner{display:block;width:clamp(150px,21vw,242px);height:auto;max-width:calc(100% - 40px);object-fit:contain}
+.hud .brand-art .brand-banner{max-height:57px;width:auto;max-width:min(22vw,242px)}
+/* Opening logo is outside the text panel so the scene shows through. */
+#chapter-0{flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(12px,2vh,24px)}
+#chapter-0 .opening-logo{display:block;width:auto;height:clamp(140px,31svh,290px);max-width:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #10231e88);flex:none;pointer-events:none}
+#chapter-0 .chapter-copy{flex:none}
+@media(max-width:850px){.hud .brand-art .brand-globe{height:39px}.hud .brand-art .brand-banner{width:190px;max-width:calc(100vw - 88px);max-height:48px}.brand-art .brand-globe{height:38px}.brand-art .brand-banner{width:170px}.hud{padding-top:6px;gap:4px}}
+@media(max-width:580px){#chapter-0{align-items:center;justify-content:flex-end;gap:10px}#chapter-0 .opening-logo{height:clamp(128px,27svh,210px);max-width:72vw}#chapter-0 .chapter-copy{width:100%}.brand-art .brand-banner{width:150px}.brand-art .brand-globe{height:34px}}
+@media(max-height:560px) and (min-width:581px){#chapter-0 .opening-logo{height:120px}#chapter-0{gap:8px}}
