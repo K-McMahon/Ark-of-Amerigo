@@ -208,8 +208,24 @@ const world=$("world"),ctx=world.getContext("2d");ctx.imageSmoothingEnabled=fals
 let current=0,target=0,clock=0,lastTime=0,lastIndex=-1,visible=true,driver=null,progressState={p:0};
 const sceneDate=$("scene-date"),sceneName=$("scene-name"),progress=$("journey-progress"),props=$("archive-props"),journey=$("journey");
 const nav=[...document.querySelectorAll("[data-nav]")];
+// Five independent Hollowed at varied depths; three added within the mobile crop.
+// Foot positions are anchored to the street; reduced motion keeps every figure stationary.
+function drawHollowedStreet(c,t,still){
+ const figures=[
+  {x:331,foot:175,scale:.55,phase:2.4,sway:2,flip:true},
+  {x:296,foot:202,scale:.76,phase:.9,sway:3,flip:false},
+  {x:360,foot:201,scale:1,phase:0,sway:5,flip:false},
+  {x:326,foot:229,scale:.88,phase:3.6,sway:4,flip:true},
+  {x:433,foot:228,scale:1,phase:1,sway:3,flip:false}
+ ];
+ figures.sort((a,b)=>a.foot-b.foot).forEach(f=>{
+  const drift=still?0:Math.sin(t*.42+f.phase)*f.sway;
+  c.save();c.translate(Math.round(f.x+drift),f.foot);c.scale(f.flip?-f.scale:f.scale,f.scale);
+  hollowedSprite(c,0,-41);c.restore();
+ });
+}
 function composite(index,alpha,t,zoom){
- if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;const z=reduced?1:zoom;const dw=W*z,dh=H*z;ctx.translate(Math.round(-(dw-W)*.64),Math.round(-(dh-H)*.48));ctx.scale(z,z);ctx.drawImage(scenes[index],0,0);drawPeople(ctx,index,t,reduced);if(index===3){hollowedSprite(ctx,360+(reduced?0:Math.sin(t*.42)*5),160);hollowedSprite(ctx,433+(reduced?0:Math.sin(t*.36+1)*3),187);}
+ if(alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;const z=reduced?1:zoom;const dw=W*z,dh=H*z;ctx.translate(Math.round(-(dw-W)*.64),Math.round(-(dh-H)*.48));ctx.scale(z,z);ctx.drawImage(scenes[index],0,0);drawPeople(ctx,index,t,reduced);if(index===3)drawHollowedStreet(ctx,t,reduced);
  if(index===4||index===6||index===7){ctx.globalAlpha=alpha*.42;for(let j=0;j<7;j++){let xx=320+(j*17)%75,yy=66+(j*11)%22;rect(ctx,xx+Math.sin(t*.6+j)*3,yy,2,1,"#f2e1ab");}}
  ctx.restore();
 }
