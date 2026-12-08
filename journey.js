@@ -401,6 +401,13 @@ function paintJournalArt(){
   if(i===3){garden(c,random(511),10,87,75,34);fence(c,105,92,75);scaled(c,57,59,1.25,2);scaled(c,132,64,1.4,4);crate(c,157,86);}
   if(i===4){scaled(c,82,64,1.55,0);scaled(c,129,68,1.4,3);rect(c,111,99,26,17,"#dcc8a4");rect(c,122,102,4,11,"#a45848");rect(c,118,106,12,4,"#a45848");}
   if(i===5){rect(c,62,78,72,24,"#856645");rect(c,61,77,74,3,"#c4a16a");for(let k=0;k<4;k++)scaled(c,31+k*43,45+(k%2)*12,1.22,k);rect(c,88,83,20,12,"#d9caa4");}
+  if(i===6){ // a memorial, a surviving companion and a record carried forward
+   rect(c,0,101,192,27,"#64764c");rect(c,0,113,192,15,"#576a44");
+   rect(c,46,65,14,42,"#746d5d");rect(c,48,67,10,38,"#a89b7e");rect(c,35,77,36,7,"#746d5d");rect(c,37,78,32,4,"#a89b7e");
+   rect(c,29,105,46,3,"#927f54");rect(c,35,108,34,2,"#ad9866");
+   scaled(c,111,65,1.45,0);scaled(c,157,71,1.18,3);
+   rect(c,126,94,14,11,"#46392b");rect(c,127,95,12,8,"#c7af7d");rect(c,132,95,1,8,"#8e7751");
+  }
   rect(c,0,0,192,2,"#3e4938");rect(c,0,126,192,2,"#3e4938");
  }
  const cv=$("person-model-art");if(!cv)return;const c=cv.getContext("2d");if(!c)return;c.imageSmoothingEnabled=false;
