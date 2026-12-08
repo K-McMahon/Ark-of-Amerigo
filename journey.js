@@ -212,11 +212,11 @@ const nav=[...document.querySelectorAll("[data-nav]")];
 // Foot positions are anchored to the street; reduced motion keeps every figure stationary.
 function drawHollowedStreet(c,t,still){
  const figures=[
-  {x:331,foot:175,scale:.55,phase:2.4,sway:2,flip:true},
-  {x:296,foot:202,scale:.76,phase:.9,sway:3,flip:false},
-  {x:360,foot:201,scale:1,phase:0,sway:5,flip:false},
-  {x:326,foot:229,scale:.88,phase:3.6,sway:4,flip:true},
-  {x:433,foot:228,scale:1,phase:1,sway:3,flip:false}
+  {x:308,foot:181,scale:.62,phase:2.4,sway:2,flip:true},
+  {x:285,foot:219,scale:.82,phase:.9,sway:3,flip:false},
+  {x:337,foot:202,scale:.93,phase:0,sway:3,flip:false},
+  {x:320,foot:237,scale:1,phase:3.6,sway:3,flip:true},
+  {x:408,foot:228,scale:1,phase:1,sway:3,flip:false}
  ];
  figures.sort((a,b)=>a.foot-b.foot).forEach(f=>{
   const drift=still?0:Math.sin(t*.42+f.phase)*f.sway;
