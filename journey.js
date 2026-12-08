@@ -361,32 +361,84 @@ initThreats();
 function initJournal(){
  const book=$("field-book"),view=$("book-viewport"),frame=$("book-frame"),nav=$("book-navigation");
  if(!book||!view||!frame||!nav)return;
- const spreads=[...view.querySelectorAll(".book-spread")],tabs=[...nav.querySelectorAll("[data-book-page]")];
- const prev=$("book-prev"),next=$("book-next"),count=$("book-count");if(!spreads.length)return;
- let current=0,target=null,raf=0,resizeRAF=0;
- function instant(){return reduced||reducedQuery.matches;}
- function show(i,turn=false){
-  i=clamp(i,0,spreads.length-1);
-  if(turn&&i!==current&&!instant()){frame.classList.remove("turn-next","turn-prev");void frame.offsetWidth;frame.classList.add(i>current?"turn-next":"turn-prev");}
-  current=i;count.textContent=String(i+1).padStart(2,"0")+" / "+String(spreads.length).padStart(2,"0");
-  prev.disabled=i===0;next.disabled=i===spreads.length-1;
-  tabs.forEach((el,k)=>{if(k===i)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
+ const spreads=[...view.querySelectorAll(".book-spread")],tabs=[...nav.querySelectorAll("[data-book-page]")],prev=$("book-prev"),next=$("book-next"),count=$("book-count"),hint=book.querySelector(".book-hint");
+ const N=spreads.length;if(!N)return;
+ let engine=null,host=null,mode="fallback",entry=0,failed=false,coverIndex=0;
+ const reduce=()=>reduced||reducedQuery.matches;
+ function controls(index,other=-1,label=null){
+  entry=clamp(index,0,N-1);
+  count.textContent=label||String(entry+1).padStart(2,"0")+" / "+String(N).padStart(2,"0");
+  tabs.forEach((tab,k)=>{tab.classList.toggle("book-visible-entry",k===index||k===other);if(k===index)tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current");});
  }
- function nearest(){let i=0,d=Infinity;const x=view.scrollLeft;spreads.forEach((s,k)=>{const v=Math.abs(s.offsetLeft-x);if(v<d){i=k;d=v;}});return i;}
- function go(i){i=clamp(i,0,spreads.length-1);target=i;show(i,true);view.scrollTo({left:spreads[i].offsetLeft,behavior:instant()?"instant":"smooth"});if(instant())target=null;}
- function read(){raf=0;const i=nearest();if(target!==null){if(Math.abs(view.scrollLeft-spreads[target].offsetLeft)<2){target=null;show(i);}return;}show(i,true);}
- view.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(read);},{passive:true});
- view.addEventListener("scrollend",()=>{target=null;show(nearest());});
- view.addEventListener("pointerdown",()=>{target=null;},{passive:true});
- view.addEventListener("touchstart",()=>{target=null;},{passive:true});
- view.addEventListener("keydown",e=>{if(e.target!==view||!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();go(e.key==="Home"?0:e.key==="End"?spreads.length-1:current+(e.key==="ArrowRight"?1:-1));});
- prev.addEventListener("click",()=>go(current-1));next.addEventListener("click",()=>go(current+1));tabs.forEach((tab,i)=>tab.addEventListener("click",()=>go(i)));
- frame.addEventListener("animationend",()=>frame.classList.remove("turn-next","turn-prev"));
- function resize(){if(resizeRAF)cancelAnimationFrame(resizeRAF);resizeRAF=requestAnimationFrame(()=>{resizeRAF=0;target=null;view.scrollTo({left:spreads[current].offsetLeft,behavior:"instant"});});}
- if("ResizeObserver" in window)new ResizeObserver(resize).observe(view);else window.addEventListener("resize",resize);
- function motionChange(){if(instant()){frame.classList.remove("turn-next","turn-prev");target=null;view.scrollTo({left:spreads[current].offsetLeft,behavior:"instant"});}}
+ function fallback(i){
+  mode="fallback";book.classList.remove("has-pageflip");
+  if(host)host.hidden=true;view.hidden=false;
+  entry=clamp(i,0,N-1);spreads.forEach((s,k)=>s.hidden=k!==entry);
+  controls(entry);prev.disabled=entry===0;next.disabled=entry===N-1;
+  hint.textContent="Choose an entry or use the arrows to read.";nav.hidden=false;
+ }
+ function sync(){
+  if(mode!=="flip"||!engine)return;
+  const p=engine.getCurrentPageIndex(),land=engine.getOrientation()==="landscape",last=engine.getPageCount()-1;coverIndex=p;
+  if(p===0){controls(-1,-1,"COVER");entry=0;}
+  else if(p>=N+1){controls(-1,-1,p===last?"BACK COVER":"CLOSING NOTES");entry=N-1;}
+  else {const second=land&&p<N?p+1:-1;controls(p-1,second>0?second-1:-1,String(p).padStart(2,"0")+(second>0?"–"+String(second).padStart(2,"0"):"")+" / "+String(N).padStart(2,"0"));}
+  prev.disabled=p===0;next.disabled=p===last;
+  // Only the visible leaves are exposed to screen readers.
+  host.querySelectorAll(".journal-flip-page").forEach((el,k)=>el.setAttribute("aria-hidden",String(k!==p&&!(land&&p>0&&p<last&&k===p+1))));
+ }
+ function makePage(kind,content){
+  const page=document.createElement("div");page.className="journal-flip-page "+kind;
+  if(kind.includes("journal-cover"))page.dataset.density="hard";
+  if(typeof content==="string")page.innerHTML=content;else page.append(content);
+  return page;
+ }
+ function openEngine(){
+  if(failed||reduce()||!window.St?.PageFlip)return false;
+  try{
+   if(engine){host.hidden=false;view.hidden=true;mode="flip";book.classList.add("has-pageflip");engine.update();engine.turnToPage(entry+1);sync();return true;}
+   host=document.createElement("div");host.className="journal-flip-host";host.setAttribute("role","region");host.setAttribute("aria-label","Interactive Survivor's Journal");host.tabIndex=0;
+   host.append(makePage("journal-cover journal-front",'<div class="cover-inset"><span class="cover-stamp">ARK OF AMERIGO</span><span class="cover-diamond">◆</span><small>FIELD NOTES · 2087</small><h3>The Survivor’s<br>Journal</h3><p>A life of your own.</p><span class="cover-open">Turn the cover to begin</span></div>'));
+   spreads.forEach((s,i)=>{
+    const content=document.createElement("div");content.className="journal-leaf-content";
+    const figure=s.querySelector("figure").cloneNode(true),paper=s.querySelector(".book-paper").cloneNode(true),originalCanvas=s.querySelector("canvas"),clonedCanvas=figure.querySelector("canvas");
+    if(originalCanvas&&clonedCanvas){const img=document.createElement("img");img.src=originalCanvas.toDataURL("image/png");img.width=192;img.height=128;img.alt="";img.draggable=false;clonedCanvas.replaceWith(img);}
+    content.append(figure,paper);const page=makePage("journal-leaf",content);page.setAttribute("aria-label",s.getAttribute("aria-label"));host.append(page);
+   });
+   host.append(makePage("journal-leaf journal-closing",'<div class="closing-inscription"><span>FIELD NOTES · END</span><h3>Countless outcomes.<br>No two lives alike.</h3><p>A life may end. Its legacy lives on.</p><span>◆</span></div>'));
+   host.append(makePage("journal-cover journal-back",'<div class="cover-inset"><span class="cover-diamond">◆</span><h3>ARK OF AMERIGO</h3><p>SPIKE N SURGE</p><small>The world carries on.</small></div>'));
+   frame.insertBefore(host,view);book.classList.add("has-pageflip");
+   mode="flip";
+   engine=new window.St.PageFlip(host,{width:420,height:680,size:"stretch",minWidth:235,maxWidth:440,minHeight:380,maxHeight:713,showCover:true,usePortrait:true,autoSize:true,drawShadow:true,maxShadowOpacity:.55,flippingTime:760,mobileScrollSupport:true,startPage:0,startZIndex:2});
+   engine.on("flip",sync);engine.on("changeOrientation",()=>requestAnimationFrame(sync));engine.on("changeState",e=>{if(e.data==="read")sync();});
+   engine.loadFromHTML(host.querySelectorAll(".journal-flip-page"));
+   view.hidden=true;host.addEventListener("keydown",key);sync();nav.hidden=false;
+   hint.textContent="Grab a corner, swipe a page, or use the arrows.";
+   return true;
+  }catch(error){failed=true;mode="fallback";if(host)host.remove();host=null;engine=null;book.classList.remove("has-pageflip");console.warn("Journal book unavailable; using readable entries.",error);return false;}
+ }
+ function go(i){
+  i=clamp(i,0,N-1);
+  if(mode!=="flip"||!engine){fallback(i);return;}
+  const p=i+1,current=engine.getCurrentPageIndex(),land=engine.getOrientation()==="landscape";
+  if(p===current||(land&&current>0&&current<engine.getPageCount()-1&&p===current+1)){sync();return;}
+  engine.turnToPage(p);sync();
+ }
+ function step(delta){
+  if(mode!=="flip"||!engine){fallback(entry+delta);return;}
+  if(engine.getState()!=="read")return;
+  if(delta>0)engine.flipNext("bottom");else engine.flipPrev("bottom");
+ }
+ function key(e){
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();
+  if(e.key==="Home"||e.key==="End"){if(mode==="flip"&&engine){engine.turnToPage(e.key==="Home"?0:engine.getPageCount()-1);sync();}else fallback(e.key==="Home"?0:N-1);}
+  else step(e.key==="ArrowRight"?1:-1);
+ }
+ prev.addEventListener("click",()=>step(-1));next.addEventListener("click",()=>step(1));
+ tabs.forEach((tab,i)=>tab.addEventListener("click",()=>go(i)));view.addEventListener("keydown",key);
+ function motionChange(){if(reduce()){fallback(entry);}else if(!openEngine())fallback(entry);}
  $("motion-toggle")?.addEventListener("click",motionChange);reducedQuery.addEventListener?.("change",motionChange);
- show(0);nav.hidden=false;
+ if(!openEngine())fallback(0);
 }
 function paintJournalArt(){
  function scaled(c,x,y,s,i){c.save();c.translate(x,y);c.scale(s,s);character(c,0,0,i,0);c.restore();}
