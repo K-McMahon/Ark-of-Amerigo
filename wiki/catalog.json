@@ -1372,7 +1372,8 @@
         "health",
         "combat",
         "wildlife"
-      ]
+      ],
+      "illustration": "hollowed"
     },
     {
       "id": "food-water",
@@ -2429,5 +2430,35 @@
     "planned": "Planned",
     "lore": "World lore"
   },
-  "note": "Tested foundation means an underlying mechanic verified in the simulation, not a released playable feature. Planned content may change. Prototype catalog values are not final balance."
+  "note": "Tested foundation means an underlying mechanic verified in the simulation, not a released playable feature. Planned content may change. Prototype catalog values are not final balance.",
+  "illustrations": {
+    "people": {
+      "file": "people-16bit.webp",
+      "alt": "Three survivors in a settlement"
+    },
+    "knowledge": {
+      "file": "knowledge-16bit.webp",
+      "alt": "Survivors reading and writing in an archive"
+    },
+    "survival": {
+      "file": "survival-16bit.webp",
+      "alt": "Two survivors on guard in a ruined street"
+    },
+    "craft": {
+      "file": "craft-16bit.webp",
+      "alt": "Survivors repairing equipment in a workshop"
+    },
+    "society": {
+      "file": "society-16bit.webp",
+      "alt": "Residents gathering to vote at a council meeting"
+    },
+    "economy": {
+      "file": "economy-16bit.webp",
+      "alt": "Survivors negotiating an exchange at a market stall"
+    },
+    "world": {
+      "file": "world-16bit.webp",
+      "alt": "An explorer overlooking overgrown infrastructure and a distant settlement"
+    }
+  }
 }
