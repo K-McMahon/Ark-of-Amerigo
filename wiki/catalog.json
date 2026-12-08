@@ -1,0 +1,2433 @@
+{
+  "updated": "2026-12-08",
+  "categories": [
+    [
+      "people",
+      "People & character",
+      "Identity, traits, skills and independent lives."
+    ],
+    [
+      "knowledge",
+      "Language & knowledge",
+      "Conversation, literacy, memory and discovery."
+    ],
+    [
+      "survival",
+      "Survival & combat",
+      "Health, injuries, threats and equipment."
+    ],
+    [
+      "craft",
+      "Items & daily life",
+      "Crafting, resources, work and production."
+    ],
+    [
+      "society",
+      "Society & politics",
+      "Elections, government, factions and communities."
+    ],
+    [
+      "economy",
+      "Economy & trade",
+      "Currency, barter, reserves and finance."
+    ],
+    [
+      "world",
+      "World & exploration",
+      "Travel, ecology, maps and lore."
+    ]
+  ],
+  "articles": [
+    {
+      "id": "person-model",
+      "title": "The Person Model",
+      "cat": "people",
+      "status": "tested",
+      "summary": "Our original NPC simulation connects the systems that make a person. It does not use a runtime LLM.",
+      "sections": [
+        [
+          "How people think",
+          "Needs, health, memories, relationships, skills, emotions and goals influence a person's decisions. They can choose supported actions without the player directing them."
+        ],
+        [
+          "A world with its own plans",
+          "People may work, refuse requests, establish camps or vote differently from one another. The underlying autonomous simulation has passed controlled acceptance tests; the full RPG is still in development."
+        ]
+      ],
+      "related": [
+        "decision",
+        "mind",
+        "goals",
+        "language",
+        "relationships"
+      ]
+    },
+    {
+      "id": "character-creation",
+      "title": "Character creation",
+      "cat": "people",
+      "status": "tested",
+      "summary": "Create a survivor with an individual identity, heritage, skills and starting background.",
+      "sections": [
+        [
+          "Starting a life",
+          "Appearance, physical attributes, learned skills and traits are distinct. A profession preset selects starting packages rather than locking you into a class."
+        ],
+        [
+          "Future starting histories",
+          "Culturally coherent families, adoption and richer starting histories are planned for the alpha."
+        ]
+      ],
+      "related": [
+        "creation-bank",
+        "professions",
+        "attributes",
+        "genetics"
+      ]
+    },
+    {
+      "id": "creation-bank",
+      "title": "Character creation bank",
+      "cat": "people",
+      "status": "tested",
+      "summary": "Browse all 72 current prototype creation choices, including traits, histories, physical profiles and career packages.",
+      "sections": [
+        [
+          "Choosing a background",
+          "Positive costs spend creation points; negative costs return points. Persistent traits influence supported learning. Background packages represent starting experience, not a permanent profession."
+        ],
+        [
+          "Reading the table",
+          "The names, costs and package tiers are from the prototype. They are not final balance values or proof that every listed activity is playable."
+        ]
+      ],
+      "related": [
+        "character-creation",
+        "professions",
+        "traits",
+        "skills"
+      ],
+      "table": {
+        "columns": [
+          "Entry",
+          "Type",
+          "Point cost",
+          "Starting effect"
+        ],
+        "rows": [
+          [
+            "Galaxy Brain",
+            "Persistent Trait",
+            "3",
+            "Faster skill learning"
+          ],
+          [
+            "Dial-Up",
+            "Persistent Trait",
+            "-2",
+            "Slower skill learning"
+          ],
+          [
+            "Tool Time",
+            "Persistent Trait",
+            "2",
+            "Craft-related skill learning affinity"
+          ],
+          [
+            "Mall Ninja",
+            "History",
+            "1",
+            "Carving (Exposure)"
+          ],
+          [
+            "Green Thumb",
+            "History",
+            "1",
+            "Cultivation (Exposure)"
+          ],
+          [
+            "Home Ec",
+            "History",
+            "2",
+            "Meal Preparation (Practical)"
+          ],
+          [
+            "Farm Strong",
+            "History",
+            "3",
+            "Cultivation (Practical); Harvesting (Exposure)"
+          ],
+          [
+            "Gofer",
+            "History",
+            "3",
+            "Woodwork (Practical); Joinery (Exposure)"
+          ],
+          [
+            "Garage Kid",
+            "History",
+            "2",
+            "Mechanical (Practical)"
+          ],
+          [
+            "Band-Aid",
+            "History",
+            "2",
+            "First Aid (Practical)"
+          ],
+          [
+            "Patch Job",
+            "History",
+            "2",
+            "Clinical Care (Practical)"
+          ],
+          [
+            "Meal Team Six",
+            "History",
+            "1",
+            "Firearms (Exposure)"
+          ],
+          [
+            "Mowgli",
+            "History",
+            "2",
+            "Foraging (Exposure); Tracking (Exposure)"
+          ],
+          [
+            "Teacher's Pet",
+            "History",
+            "2",
+            "Teaching (Exposure); Speech (Exposure)"
+          ],
+          [
+            "Road Dog",
+            "History",
+            "2",
+            "Ground Vehicles (Practical)"
+          ],
+          [
+            "Shop Class",
+            "History",
+            "1",
+            "Machining (Exposure)"
+          ],
+          [
+            "Prepper",
+            "History",
+            "1",
+            "Preservation (Exposure)"
+          ],
+          [
+            "OSHA Case",
+            "History",
+            "3",
+            "Logging (Exposure); Strength +1; Endurance +1"
+          ],
+          [
+            "Bushcraft Bro",
+            "History",
+            "3",
+            "Foraging (Practical); Carving (Exposure)"
+          ],
+          [
+            "MacGyver",
+            "History",
+            "3",
+            "Woodwork (Practical); Mechanical (Exposure)"
+          ],
+          [
+            "Fudd",
+            "History",
+            "4",
+            "Hunting (Practical); Tracking (Practical); Firearms (Exposure)"
+          ],
+          [
+            "Irish Candyman",
+            "History",
+            "3",
+            "Unarmed (Practical); Melee Weapons (Exposure)"
+          ],
+          [
+            "Merit Badge",
+            "History",
+            "3",
+            "First Aid (Exposure); Fishing (Exposure); Foraging (Exposure)"
+          ],
+          [
+            "Dirtbag",
+            "History",
+            "3",
+            "Foraging (Practical); Tracking (Exposure)"
+          ],
+          [
+            "Bait Shop",
+            "History",
+            "2",
+            "Fishing (Practical)"
+          ],
+          [
+            "Sandlot",
+            "History",
+            "2",
+            "Melee Weapons (Practical)"
+          ],
+          [
+            "Splinter",
+            "History",
+            "2",
+            "Clothwork (Practical)"
+          ],
+          [
+            "Phineas Mason",
+            "History",
+            "2",
+            "Mechanical (Practical); Electrical (Exposure)"
+          ],
+          [
+            "Bourdain",
+            "History",
+            "3",
+            "Meal Preparation (Established); Butchery (Exposure)"
+          ],
+          [
+            "Gearhead",
+            "History",
+            "3",
+            "Mechanical (Practical); Ground Vehicles (Practical)"
+          ],
+          [
+            "Debate Bro",
+            "History",
+            "2",
+            "Masonry (Practical); Chemical (Exposure)"
+          ],
+          [
+            "Plant Dad",
+            "History",
+            "2",
+            "Cultivation (Practical)"
+          ],
+          [
+            "Mud Man",
+            "History",
+            "2",
+            "Masonry (Practical)"
+          ],
+          [
+            "Corn-Fed",
+            "Physical Profile",
+            "2",
+            "Strength +1"
+          ],
+          [
+            "Brick Shithouse",
+            "Physical Profile",
+            "4",
+            "Strength +2"
+          ],
+          [
+            "T-Rex Arms",
+            "Physical Profile",
+            "-1",
+            "Strength -1"
+          ],
+          [
+            "String Bean",
+            "Physical Profile",
+            "-2",
+            "Strength -2"
+          ],
+          [
+            "Cardio Bro",
+            "Physical Profile",
+            "2",
+            "Endurance +1"
+          ],
+          [
+            "Run, Forrest",
+            "Physical Profile",
+            "4",
+            "Endurance +2; Agility +1"
+          ],
+          [
+            "Bonnell Body",
+            "Physical Profile",
+            "-1",
+            "Endurance -1"
+          ],
+          [
+            "Discord Mod",
+            "Physical Profile",
+            "-2",
+            "Endurance -2"
+          ],
+          [
+            "Parkour!",
+            "Physical Profile",
+            "3",
+            "Agility +1; Coordination +1"
+          ],
+          [
+            "Erkel",
+            "Physical Profile",
+            "-1",
+            "Agility -1; Coordination -1"
+          ],
+          [
+            "Fast Hands",
+            "Physical Profile",
+            "2",
+            "Dexterity +1"
+          ],
+          [
+            "Butterfingers",
+            "Physical Profile",
+            "-1",
+            "Dexterity -1"
+          ],
+          [
+            "Hawkeye",
+            "Physical Profile",
+            "2",
+            "Acuity +1"
+          ],
+          [
+            "Can't See Good",
+            "Physical Profile",
+            "-1",
+            "Acuity -1"
+          ],
+          [
+            "Fry Cook",
+            "Career",
+            "2",
+            "Meal Preparation (Practical); Butchery (Exposure)"
+          ],
+          [
+            "Stitcher",
+            "Career",
+            "4",
+            "Clothwork (Career); Leatherworking (Practical)"
+          ],
+          [
+            "Ranch Hand",
+            "Career",
+            "4",
+            "Animal Husbandry (Career); Harvesting (Practical); Cultivation (Practical)"
+          ],
+          [
+            "Smith",
+            "Career",
+            "5",
+            "Smithing (Career); Metallurgy (Established); Casting (Practical)"
+          ],
+          [
+            "Thief",
+            "Career",
+            "4",
+            "Electrical (Practical); Ground Vehicles (Practical); Dexterity +1"
+          ],
+          [
+            "Chippy",
+            "Career",
+            "4",
+            "Woodwork (Career); Joinery (Established)"
+          ],
+          [
+            "Chef",
+            "Career",
+            "4",
+            "Meal Preparation (Career); Butchery (Established); Preservation (Practical)"
+          ],
+          [
+            "Laborer",
+            "Career",
+            "5",
+            "Woodwork (Established); Metalwork (Practical); Masonry (Practical); Strength +1"
+          ],
+          [
+            "Handyman",
+            "Career",
+            "4",
+            "Mechanical (Practical); Electrical (Practical); Woodwork (Practical)"
+          ],
+          [
+            "MD",
+            "Career",
+            "6",
+            "Clinical Care (Career); Surgery (Established); First Aid (Established)"
+          ],
+          [
+            "Sparky",
+            "Career",
+            "4",
+            "Electrical (Career); Control Systems (Practical)"
+          ],
+          [
+            "Engineer",
+            "Career",
+            "5",
+            "Structural (Career); Mechanical (Established); Electrical (Practical)"
+          ],
+          [
+            "Farmer",
+            "Career",
+            "4",
+            "Cultivation (Career); Harvesting (Established); Animal Husbandry (Practical)"
+          ],
+          [
+            "Smoke Eater",
+            "Career",
+            "4",
+            "First Aid (Practical); Defense (Exposure); Endurance +1; Vitality +1"
+          ],
+          [
+            "Guide",
+            "Career",
+            "3",
+            "Fishing (Career); Tracking (Practical)"
+          ],
+          [
+            "Trainer",
+            "Career",
+            "4",
+            "Teaching (Practical); Endurance +1; Coordination +1"
+          ],
+          [
+            "Logger",
+            "Career",
+            "4",
+            "Logging (Career); Melee Weapons (Practical); Strength +1"
+          ],
+          [
+            "Wrench",
+            "Career",
+            "4",
+            "Mechanical (Career); Ground Vehicles (Established)"
+          ],
+          [
+            "RN",
+            "Career",
+            "4",
+            "Clinical Care (Career); First Aid (Established)"
+          ],
+          [
+            "Ranger",
+            "Career",
+            "5",
+            "Tracking (Established); Foraging (Established); Hunting (Practical); Speech (Practical)"
+          ],
+          [
+            "Cop",
+            "Career",
+            "5",
+            "Firearms (Career); Defense (Practical); Speech (Practical)"
+          ],
+          [
+            "Rent-a-Cop",
+            "Career",
+            "3",
+            "Defense (Established); Speech (Practical); Firearms (Exposure)"
+          ],
+          [
+            "Crayon Eater",
+            "Career",
+            "6",
+            "Firearms (Career); Defense (Established); Tracking (Practical)"
+          ],
+          [
+            "Rod Burner",
+            "Career",
+            "4",
+            "Welding (Career); Mechanical (Practical)"
+          ],
+          [
+            "Teach",
+            "Career",
+            "4",
+            "Teaching (Career); Speech (Established); Writing (Practical)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "professions",
+      "title": "Profession presets",
+      "cat": "people",
+      "status": "tested",
+      "summary": "26 presets combine choices from the character creation bank.",
+      "sections": [
+        [
+          "What a preset means",
+          "A preset is a collection of starting choices. It does not guarantee a job, income or rank in the world. Actual employment is a separate planned system."
+        ]
+      ],
+      "related": [
+        "creation-bank",
+        "employment",
+        "skills"
+      ],
+      "table": {
+        "columns": [
+          "Preset",
+          "Included choices"
+        ],
+        "rows": [
+          [
+            "Unemployed",
+            "No preset selections"
+          ],
+          [
+            "Fry Cook",
+            "Fry Cook, Home Ec, Prepper"
+          ],
+          [
+            "Stitcher",
+            "Stitcher, Tool Time, Fast Hands"
+          ],
+          [
+            "Ranch Hand",
+            "Ranch Hand, Farm Strong, Green Thumb"
+          ],
+          [
+            "Smith",
+            "Smith, Shop Class, Debate Bro"
+          ],
+          [
+            "Thief",
+            "Thief, Phineas Mason, Fast Hands"
+          ],
+          [
+            "Chippy",
+            "Chippy, Tool Time, Mall Ninja"
+          ],
+          [
+            "Chef",
+            "Chef, Prepper"
+          ],
+          [
+            "Laborer",
+            "Laborer, Corn-Fed, Shop Class"
+          ],
+          [
+            "Handyman",
+            "Handyman, MacGyver, Mall Ninja"
+          ],
+          [
+            "MD",
+            "MD, Band-Aid"
+          ],
+          [
+            "Sparky",
+            "Sparky, Tool Time, Fast Hands"
+          ],
+          [
+            "Engineer",
+            "Engineer, Garage Kid, Shop Class"
+          ],
+          [
+            "Farmer",
+            "Farmer, Corn-Fed"
+          ],
+          [
+            "Smoke Eater",
+            "Smoke Eater, Band-Aid, Cardio Bro"
+          ],
+          [
+            "Guide",
+            "Guide, Dirtbag"
+          ],
+          [
+            "Trainer",
+            "Trainer, Cardio Bro, Teacher's Pet"
+          ],
+          [
+            "Logger",
+            "Logger, Corn-Fed, Mall Ninja"
+          ],
+          [
+            "Wrench",
+            "Wrench, Tool Time, Shop Class"
+          ],
+          [
+            "RN",
+            "RN, Band-Aid, Cardio Bro"
+          ],
+          [
+            "Ranger",
+            "Ranger, Dirtbag"
+          ],
+          [
+            "Cop",
+            "Cop, Cardio Bro"
+          ],
+          [
+            "Rent-a-Cop",
+            "Rent-a-Cop, Meal Team Six, Cardio Bro, Road Dog"
+          ],
+          [
+            "Crayon Eater",
+            "Crayon Eater, Cardio Bro"
+          ],
+          [
+            "Rod Burner",
+            "Rod Burner, Shop Class, Corn-Fed"
+          ],
+          [
+            "Teach",
+            "Teach"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "traits",
+      "title": "Traits",
+      "cat": "people",
+      "status": "tested",
+      "summary": "Individual persistent traits influence supported learning.",
+      "sections": [
+        [
+          "Current traits",
+          "Galaxy Brain improves learning, Dial-Up slows learning and Tool Time supports learning in construction, metalworking, woodworking, tailoring and engineering."
+        ],
+        [
+          "Individuality",
+          "Broader personality and behavioral effects are future extensions. A trait does not determine every decision."
+        ]
+      ],
+      "related": [
+        "creation-bank",
+        "skills",
+        "mind"
+      ]
+    },
+    {
+      "id": "attributes",
+      "title": "Physical attributes",
+      "cat": "people",
+      "status": "tested",
+      "summary": "Eight underlying physical capacities, separate from learned skills and injuries.",
+      "sections": [
+        [
+          "How attributes matter",
+          "A person's physical potential is distinct from current health. Injuries can impair someone whose underlying strength is high. Individual actions use their relevant rules."
+        ]
+      ],
+      "related": [
+        "health",
+        "skills",
+        "genetics"
+      ],
+      "table": {
+        "columns": [
+          "Attribute",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Strength",
+            "Physical force"
+          ],
+          [
+            "Endurance",
+            "Sustained exertion"
+          ],
+          [
+            "Agility",
+            "Whole-body movement"
+          ],
+          [
+            "Dexterity",
+            "Fine manual control"
+          ],
+          [
+            "Coordination",
+            "Coordinated movement"
+          ],
+          [
+            "Reflexes",
+            "Reaction ability"
+          ],
+          [
+            "Acuity",
+            "Sensory sharpness"
+          ],
+          [
+            "Vitality",
+            "Physical resilience"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "skills",
+      "title": "Skills",
+      "cat": "people",
+      "status": "tested",
+      "summary": "14 parent skills and 51 specialized subskills in the existing catalog.",
+      "sections": [
+        [
+          "Learning",
+          "Meaningful supported practice and study develop experience. Parent skills represent broad competence; subskills represent specialization."
+        ],
+        [
+          "A skill is not an unlocked action",
+          "Aircraft, surgery and other fields can appear in the skill taxonomy before the associated gameplay is implemented."
+        ]
+      ],
+      "related": [
+        "creation-bank",
+        "learning",
+        "work",
+        "recipes"
+      ],
+      "table": {
+        "columns": [
+          "Parent skill",
+          "Subskills"
+        ],
+        "rows": [
+          [
+            "Construction",
+            "Woodwork, Metalwork, Masonry"
+          ],
+          [
+            "Farming",
+            "Cultivation, Harvesting, Animal Husbandry"
+          ],
+          [
+            "Metalworking",
+            "Smithing, Casting, Welding, Machining, Metallurgy"
+          ],
+          [
+            "Woodworking",
+            "Joinery, Carving"
+          ],
+          [
+            "Tailoring",
+            "Clothwork, Leatherworking"
+          ],
+          [
+            "Engineering",
+            "Mechanical, Electrical, Structural, Chemical, Control Systems"
+          ],
+          [
+            "Research",
+            "Experimentation, Analysis, Field Research"
+          ],
+          [
+            "Medicine",
+            "First Aid, Clinical Care, Surgery"
+          ],
+          [
+            "Combat",
+            "Unarmed, Melee Weapons, Archery, Firearms, Thrown Weapons, Defense"
+          ],
+          [
+            "Fieldcraft",
+            "Hunting, Tracking, Trapping, Foraging, Fishing"
+          ],
+          [
+            "Cooking",
+            "Meal Preparation, Baking, Preservation, Butchery"
+          ],
+          [
+            "Extraction",
+            "Mining, Quarrying, Logging"
+          ],
+          [
+            "Communication",
+            "Speech, Writing, Teaching"
+          ],
+          [
+            "Transport",
+            "Riding, Ground Vehicles, Watercraft, Aircraft"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "genetics",
+      "title": "Genetics & appearance",
+      "cat": "people",
+      "status": "mixed",
+      "summary": "Inherited foundations and recognizable individual appearances.",
+      "sections": [
+        [
+          "Heritage",
+          "Genetics and appearance foundations are implemented. Appearance is not proof of identity, allegiance or morality."
+        ],
+        [
+          "Future families",
+          "Mixed ancestry, adoption, culturally coherent names and live reproduction are planned."
+        ]
+      ],
+      "related": [
+        "character-creation",
+        "family",
+        "discrimination"
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "title": "Life, death & legacy",
+      "cat": "people",
+      "status": "mixed",
+      "summary": "Death ends a life, not the history of the world.",
+      "sections": [
+        [
+          "Aging and death",
+          "The lifecycle foundation tracks age and irreversible death. Dead people cease living actions while their identity and history remain."
+        ],
+        [
+          "Continuing the story",
+          "The intended game supports continuation through eligible surviving squad members, including descendants where applicable. Full family and succession play are future work, not a guarantee of unlimited respawns."
+        ]
+      ],
+      "related": [
+        "squads",
+        "family",
+        "health",
+        "memory"
+      ]
+    },
+    {
+      "id": "squads",
+      "title": "Squads & companions",
+      "cat": "people",
+      "status": "mixed",
+      "summary": "Recruit people into your controllable group.",
+      "sections": [
+        [
+          "Membership",
+          "Person identity and squad membership are separate. Supported recruitment and controlled-squad authority are tested."
+        ],
+        [
+          "Recruitment",
+          "The intended game allows recruitment through trust, shared ambitions and family circumstances. Friendship, employment and faction membership do not automatically grant control."
+        ]
+      ],
+      "related": [
+        "relationships",
+        "family",
+        "factions",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Families & households",
+      "cat": "people",
+      "status": "planned",
+      "summary": "Form households, raise children and pass on a legacy.",
+      "sections": [
+        [
+          "Household life",
+          "Partnership, consent, residence and dependent care are planned. Family relationships do not automatically grant property or authority."
+        ],
+        [
+          "Generations",
+          "Children inherit biological foundations, not learned XP. Adoption creates real social kinship."
+        ]
+      ],
+      "related": [
+        "genetics",
+        "lifecycle",
+        "relationships",
+        "squads"
+      ]
+    },
+    {
+      "id": "relationships",
+      "title": "Relationships",
+      "cat": "people",
+      "status": "mixed",
+      "summary": "Trust, familiarity and resentment belong to individuals.",
+      "sections": [
+        [
+          "Personal reactions",
+          "One person can trust another without receiving the same trust in return. Supported firsthand experiences can affect later choices."
+        ],
+        [
+          "Future depth",
+          "Broader friendship, partnerships, household formation and social consequences remain in development."
+        ]
+      ],
+      "related": [
+        "mind",
+        "decision",
+        "family",
+        "discrimination"
+      ]
+    },
+    {
+      "id": "mind",
+      "title": "Mind & emotions",
+      "cat": "people",
+      "status": "mixed",
+      "summary": "Experiences and emotions influence what matters to a person.",
+      "sections": [
+        [
+          "Lived experience",
+          "Supported harm and meaningful successes can affect a person's mind. Private feelings are not automatically known by others."
+        ],
+        [
+          "Planned depth",
+          "Loss, fear, relief, distress, mercy and long-term emotional change are planned extensions."
+        ]
+      ],
+      "related": [
+        "relationships",
+        "goals",
+        "decision"
+      ]
+    },
+    {
+      "id": "goals",
+      "title": "Goals & ambitions",
+      "cat": "people",
+      "status": "tested",
+      "summary": "People can form goals and reconsider them without player instructions.",
+      "sections": [
+        [
+          "Motivation",
+          "Needs, experiences and opportunities create reasons to act. Goals do not guarantee success."
+        ],
+        [
+          "Independent action",
+          "Controlled tests demonstrated new goals and different strategies, including personal camp founding."
+        ]
+      ],
+      "related": [
+        "decision",
+        "mind",
+        "work",
+        "camps"
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Decision making & autonomy",
+      "cat": "people",
+      "status": "tested",
+      "summary": "People choose among feasible actions based on their circumstances.",
+      "sections": [
+        [
+          "Choosing a course of action",
+          "Needs, goals, knowledge, relationships, danger and responsibilities affect supported choices. A request can be accepted, refused or deferred."
+        ],
+        [
+          "Changing plans",
+          "Actions create real consequences and can lead to reconsideration. The accepted tests cover supported behavior, not every future mechanic."
+        ]
+      ],
+      "related": [
+        "person-model",
+        "goals",
+        "perception",
+        "elections"
+      ]
+    },
+    {
+      "id": "perception",
+      "title": "Perception",
+      "cat": "knowledge",
+      "status": "mixed",
+      "summary": "People only respond to information they can legitimately perceive or learn.",
+      "sections": [
+        [
+          "Seeing and hearing",
+          "Observer-specific recognition, outdoor inspection and addressed speech have tested foundations."
+        ],
+        [
+          "Future senses",
+          "Room-aware perception, overhearing, smells, smoke, lighting and wider environmental cues are planned."
+        ]
+      ],
+      "related": [
+        "knowledge",
+        "language",
+        "movement",
+        "weather"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Knowledge & information",
+      "cat": "knowledge",
+      "status": "tested",
+      "summary": "A person's understanding of the world can be incomplete or mistaken.",
+      "sections": [
+        [
+          "Evidence",
+          "Observation and supported factual exchanges can provide knowledge. Historical information remains dated and reports can be uncertain."
+        ],
+        [
+          "No omniscience",
+          "An opportunity existing somewhere does not automatically make it known to everyone."
+        ]
+      ],
+      "related": [
+        "perception",
+        "language",
+        "memory",
+        "media"
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Language & communication",
+      "cat": "knowledge",
+      "status": "mixed",
+      "summary": "Our original language system expresses meaning without a runtime LLM.",
+      "sections": [
+        [
+          "Meaning before words",
+          "A speaker chooses whether to speak and what to disclose. Authored words and constructions express that meaning using individual expression preferences."
+        ],
+        [
+          "Current conversations",
+          "Supported greetings, factual questions, refusals and qualified answers have been tested. Full open-ended conversation is not implemented."
+        ],
+        [
+          "Future language",
+          "Dialect, language-specific comprehension, reading, expanded dialogue and overhearing are planned."
+        ]
+      ],
+      "related": [
+        "language-bank",
+        "knowledge",
+        "perception",
+        "player-text"
+      ]
+    },
+    {
+      "id": "language-bank",
+      "title": "Language banks",
+      "cat": "knowledge",
+      "status": "mixed",
+      "summary": "The vocabulary and constructions behind in-world speech.",
+      "sections": [
+        [
+          "Current bank",
+          "The initial English realization bank contains six typed shared lexemes and 33 reviewed constructions. Expressions preserve meaning, uncertainty and sources."
+        ],
+        [
+          "Expansion",
+          "Additional words, expressions, dialects and comprehension rules can extend the catalog. Future exact vocabulary is not published here."
+        ]
+      ],
+      "related": [
+        "language",
+        "knowledge",
+        "learning"
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory & forgetting",
+      "cat": "knowledge",
+      "status": "planned",
+      "summary": "Knowledge can survive through records and retelling across generations.",
+      "sections": [
+        [
+          "Passing on the past",
+          "Bounded retention, safe forgetting and historical archives are planned, along with accelerated generational testing."
+        ],
+        [
+          "Limits",
+          "No permanently perfect memory or guaranteed complete archive is promised."
+        ]
+      ],
+      "related": [
+        "knowledge",
+        "media",
+        "lifecycle",
+        "history"
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Books, journals & media",
+      "cat": "knowledge",
+      "status": "planned",
+      "summary": "Read, write, copy and preserve records and instructional material.",
+      "sections": [
+        [
+          "Physical media",
+          "Planned records include books, journals, magazines, photographs and electronic formats requiring appropriate devices."
+        ],
+        [
+          "Learning and authorship",
+          "Skill journals, commissioned writing and revision are planned. Records may be lost, destroyed or misunderstood."
+        ]
+      ],
+      "related": [
+        "learning",
+        "memory",
+        "maps",
+        "items"
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Learning & teaching",
+      "cat": "knowledge",
+      "status": "mixed",
+      "summary": "Develop skills through practice, study and instruction.",
+      "sections": [
+        [
+          "Current learning",
+          "Supported work awards meaningful practice experience and the skill foundation includes limited authored study sources."
+        ],
+        [
+          "Planned learning",
+          "Physical books, journals, apprenticeships and independently chosen teaching extend the foundation. Knowing a recipe is distinct from being proficient."
+        ]
+      ],
+      "related": [
+        "skills",
+        "media",
+        "knowledge",
+        "work"
+      ]
+    },
+    {
+      "id": "player-text",
+      "title": "Text-based interaction",
+      "cat": "knowledge",
+      "status": "mixed",
+      "summary": "The first playable RPG will use text before graphical presentation.",
+      "sections": [
+        [
+          "Current foundation",
+          "The interpreter supports limited commands and perception-aware descriptions and inspection."
+        ],
+        [
+          "First playable",
+          "Wider survival, political, social and environmental actions remain to be connected through text."
+        ]
+      ],
+      "related": [
+        "language",
+        "perception",
+        "movement",
+        "person-model"
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health & injuries",
+      "cat": "survival",
+      "status": "mixed",
+      "summary": "Actual bodily conditions affect a person's ability to live and act.",
+      "sections": [
+        [
+          "Anatomical consequences",
+          "The current health model includes wounds, fractures, organ trauma, bleeding, pain, consciousness and impairment."
+        ],
+        [
+          "Future treatment",
+          "Expanded illness, medical care, thermal injury and limb loss are planned. Amputation is not part of the existing tested foundation."
+        ]
+      ],
+      "related": [
+        "combat",
+        "needs",
+        "medicine",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "needs",
+      "title": "Survival needs",
+      "cat": "survival",
+      "status": "mixed",
+      "summary": "Hunger, thirst, rest and exposure influence priorities.",
+      "sections": [
+        [
+          "Current foundations",
+          "Needs and recovery update independently of the player. Full item consumption and subsistence integrations are planned."
+        ],
+        [
+          "Changing priorities",
+          "Scarcity can interrupt activity. Thermal pressure and sanitation are planned expansions."
+        ]
+      ],
+      "related": [
+        "health",
+        "food-water",
+        "work",
+        "weather"
+      ]
+    },
+    {
+      "id": "combat",
+      "title": "Combat",
+      "cat": "survival",
+      "status": "mixed",
+      "summary": "Physical conflict can injure or kill and create lasting consequences.",
+      "sections": [
+        [
+          "Current combat",
+          "Supported direct attacks resolve through range, health and authorization. Injury and death affect connected systems."
+        ],
+        [
+          "Future combat",
+          "Broader defense, fleeing, hunting, firearms and coordinated threats require further integration."
+        ]
+      ],
+      "related": [
+        "health",
+        "equipment",
+        "weapons",
+        "factions"
+      ]
+    },
+    {
+      "id": "medicine",
+      "title": "Medical care",
+      "cat": "survival",
+      "status": "planned",
+      "summary": "Treat real injuries and illness with appropriate skills and supplies.",
+      "sections": [
+        [
+          "Medical gameplay",
+          "Treatment seeking, care and expanded illness and exposure are planned. Medicine includes First Aid, Clinical Care and Surgery."
+        ],
+        [
+          "Limits",
+          "Real resources, conditions and opportunities matter; the presence of a doctor alone does not heal anyone."
+        ]
+      ],
+      "related": [
+        "health",
+        "skills",
+        "items"
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Equipment & clothing",
+      "cat": "survival",
+      "status": "tested",
+      "summary": "Wearable items and backpacks have physical custody and equipment slots.",
+      "sections": [
+        [
+          "Current equipment",
+          "Wearable storage and equipment slots have tested foundations. Two backpacks and eight clothing items are in the prototype catalog."
+        ],
+        [
+          "Future equipment",
+          "More gear and protection effects will be added as the game develops."
+        ]
+      ],
+      "related": [
+        "items",
+        "inventory",
+        "combat"
+      ]
+    },
+    {
+      "id": "weapons",
+      "title": "Weapons & defensive equipment",
+      "cat": "survival",
+      "status": "planned",
+      "summary": "Weapons and ammunition are intended to be finite physical equipment.",
+      "sections": [
+        [
+          "Planned expansion",
+          "The alpha roadmap includes supported defensive firearms, ammunition and use. Combat has separate unarmed, melee, archery, firearm, thrown weapon and defense skills."
+        ],
+        [
+          "Catalog limits",
+          "No finished weapon statistics or ammunition catalog are asserted here."
+        ]
+      ],
+      "related": [
+        "combat",
+        "equipment",
+        "skills"
+      ]
+    },
+    {
+      "id": "hollowed",
+      "title": "The Hollowed",
+      "cat": "survival",
+      "status": "planned",
+      "summary": "Living humans severely affected by the Hunger, not the undead.",
+      "sections": [
+        [
+          "What is known",
+          "The Hunger is a delayed condition affecting appetite and behavior. Not everyone exposed suffers the same fate."
+        ],
+        [
+          "Threat gameplay",
+          "Progression, feeding, group behavior and exposure consequences are planned. Kibroth's underlying nature remains unresolved."
+        ]
+      ],
+      "related": [
+        "kibroth",
+        "health",
+        "combat",
+        "wildlife"
+      ]
+    },
+    {
+      "id": "food-water",
+      "title": "Food, water & farming",
+      "cat": "craft",
+      "status": "planned",
+      "summary": "Find, grow, process and protect finite supplies.",
+      "sections": [
+        [
+          "Daily survival",
+          "Foraging, water collection, cooking, food intake and crop production are planned connected activities."
+        ],
+        [
+          "Scarcity",
+          "Freshness, preservation and contamination can influence survival. Prototype food and water items exist, but comprehensive consumption is not yet integrated."
+        ]
+      ],
+      "related": [
+        "needs",
+        "items",
+        "work",
+        "weather"
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory & storage",
+      "cat": "craft",
+      "status": "mixed",
+      "summary": "Physical items occupy real containers and move through validated transfers.",
+      "sections": [
+        [
+          "Current foundation",
+          "Stacks, equipment and conserved transfers are tested. Moving goods does not duplicate them."
+        ],
+        [
+          "In development",
+          "Room-anchored stationary storage is being implemented. Indoor shops and locks and keys are planned."
+        ]
+      ],
+      "related": [
+        "items",
+        "equipment",
+        "trade",
+        "property"
+      ]
+    },
+    {
+      "id": "items",
+      "title": "Item catalog",
+      "cat": "craft",
+      "status": "tested",
+      "summary": "All 27 fixed physical item definitions in the current prototype.",
+      "sections": [
+        [
+          "Reading the catalog",
+          "Maximum stack values come directly from the item definitions. A listed item does not establish every intended use or final balance value."
+        ],
+        [
+          "Artwork",
+          "Temporary illustrations identify broad item roles. They are not actual game sprites."
+        ]
+      ],
+      "related": [
+        "inventory",
+        "recipes",
+        "equipment",
+        "food-water"
+      ],
+      "table": {
+        "columns": [
+          "Item",
+          "Category",
+          "Max stack",
+          "Role"
+        ],
+        "rows": [
+          [
+            "Wood",
+            "Resource",
+            "20",
+            "Resource"
+          ],
+          [
+            "Stone",
+            "Resource",
+            "20",
+            "Resource"
+          ],
+          [
+            "Food Ration",
+            "Supply",
+            "10",
+            "Survival supply"
+          ],
+          [
+            "Clean Water",
+            "Supply",
+            "10",
+            "Survival supply"
+          ],
+          [
+            "Plant Fiber",
+            "Resource",
+            "20",
+            "Resource"
+          ],
+          [
+            "Twine",
+            "Material",
+            "20",
+            "Crafting material"
+          ],
+          [
+            "Wooden Handle",
+            "Component",
+            "10",
+            "Crafting component"
+          ],
+          [
+            "Crude Hammer Head",
+            "Component",
+            "10",
+            "Crafting component"
+          ],
+          [
+            "Crude Hatchet Head",
+            "Component",
+            "10",
+            "Crafting component"
+          ],
+          [
+            "Crude Pick Head",
+            "Component",
+            "10",
+            "Crafting component"
+          ],
+          [
+            "Crude Shovel Head",
+            "Component",
+            "10",
+            "Crafting component"
+          ],
+          [
+            "Crude Hammer",
+            "Tool",
+            "1",
+            "Hammer capability"
+          ],
+          [
+            "Crude Hatchet",
+            "Tool",
+            "1",
+            "Hatchet capability"
+          ],
+          [
+            "Crude Pick",
+            "Tool",
+            "1",
+            "Pick capability"
+          ],
+          [
+            "Crude Shovel",
+            "Tool",
+            "1",
+            "Shovel capability"
+          ],
+          [
+            "Plank",
+            "Material",
+            "20",
+            "Crafting material"
+          ],
+          [
+            "Rough Bedding",
+            "Material",
+            "5",
+            "Crafting material"
+          ],
+          [
+            "Small Backpack",
+            "Gear",
+            "1",
+            "Wearable storage"
+          ],
+          [
+            "Field Backpack",
+            "Gear",
+            "1",
+            "Wearable storage"
+          ],
+          [
+            "Linen T-Shirt",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Linen Long-Sleeve Shirt",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Linen Pants",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Linen Shorts",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Baseball Cap",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Beanie",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Sneakers",
+            "Clothing",
+            "1",
+            "Clothing"
+          ],
+          [
+            "Shoes",
+            "Clothing",
+            "1",
+            "Clothing"
+          ]
+        ],
+        "images": [
+          "resource.wood",
+          "resource.stone",
+          "supply.food-ration",
+          "supply.clean-water",
+          "resource.plant-fiber",
+          "material.twine",
+          "component.wooden-handle",
+          "component.crude-hammer-head",
+          "component.crude-hatchet-head",
+          "component.crude-pick-head",
+          "component.crude-shovel-head",
+          "tool.crude-hammer",
+          "tool.crude-hatchet",
+          "tool.crude-pick",
+          "tool.crude-shovel",
+          "material.plank",
+          "material.rough-bedding",
+          "gear.backpack.small",
+          "gear.backpack.field",
+          "clothing.linen-tshirt",
+          "clothing.linen-long-sleeve",
+          "clothing.linen-pants",
+          "clothing.linen-shorts",
+          "clothing.baseball-cap",
+          "clothing.beanie",
+          "clothing.sneakers",
+          "clothing.shoes"
+        ]
+      }
+    },
+    {
+      "id": "recipes",
+      "title": "Crafting recipes",
+      "cat": "craft",
+      "status": "tested",
+      "summary": "12 prototype recipes with actual ingredients and outputs.",
+      "sections": [
+        [
+          "Crafting",
+          "Some recipes use hand crafting; others require a crafting bench and a suitable tool. Missing materials prevent completion."
+        ],
+        [
+          "Reference",
+          "Quantities below are current prototype values, not final recipe balance."
+        ]
+      ],
+      "related": [
+        "items",
+        "work",
+        "skills"
+      ],
+      "table": {
+        "columns": [
+          "Output",
+          "Ingredients",
+          "Requirements"
+        ],
+        "rows": [
+          [
+            "Twine × 1",
+            "2 × Plant Fiber",
+            "By hand"
+          ],
+          [
+            "Wooden Handle × 1",
+            "1 × Wood",
+            "By hand"
+          ],
+          [
+            "Crude Hammer Head × 1",
+            "2 × Stone",
+            "By hand"
+          ],
+          [
+            "Crude Hammer × 1",
+            "1 × Crude Hammer Head, 1 × Wooden Handle, 1 × Twine",
+            "By hand"
+          ],
+          [
+            "Crude Hatchet Head × 1",
+            "2 × Stone",
+            "Hammer + crafting bench"
+          ],
+          [
+            "Crude Hatchet × 1",
+            "1 × Crude Hatchet Head, 1 × Wooden Handle, 1 × Twine",
+            "Hammer + crafting bench"
+          ],
+          [
+            "Crude Pick Head × 1",
+            "3 × Stone",
+            "Hammer + crafting bench"
+          ],
+          [
+            "Crude Pick × 1",
+            "1 × Crude Pick Head, 1 × Wooden Handle, 1 × Twine",
+            "Hammer + crafting bench"
+          ],
+          [
+            "Crude Shovel Head × 1",
+            "2 × Stone",
+            "Hammer + crafting bench"
+          ],
+          [
+            "Crude Shovel × 1",
+            "1 × Crude Shovel Head, 1 × Wooden Handle, 1 × Twine",
+            "Hammer + crafting bench"
+          ],
+          [
+            "Plank × 2",
+            "1 × Wood",
+            "Hatchet + crafting bench"
+          ],
+          [
+            "Rough Bedding × 1",
+            "4 × Plant Fiber, 2 × Twine",
+            "By hand"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "work",
+      "title": "Work & construction",
+      "cat": "craft",
+      "status": "mixed",
+      "summary": "Gather, craft, build and contribute actual labor.",
+      "sections": [
+        [
+          "Current work",
+          "Gathering, crafting, construction and supported sponsored work are tested. Work requires real resources and eligibility."
+        ],
+        [
+          "Independent workers",
+          "NPCs can accept or refuse supported responsibilities. Richer occupations, industry and provisioning are planned."
+        ]
+      ],
+      "related": [
+        "recipes",
+        "employment",
+        "camps",
+        "skills"
+      ]
+    },
+    {
+      "id": "employment",
+      "title": "Jobs & employment",
+      "cat": "craft",
+      "status": "planned",
+      "summary": "Compensation and duties for real productive work.",
+      "sections": [
+        [
+          "Future jobs",
+          "Wages, workplace duties and apprenticeships are planned. Sponsored work foundations do not establish a complete job market."
+        ],
+        [
+          "Choice",
+          "People can weigh opportunities against survival, responsibilities and personal goals."
+        ]
+      ],
+      "related": [
+        "work",
+        "organizations",
+        "economy",
+        "professions"
+      ]
+    },
+    {
+      "id": "industry",
+      "title": "Industry & technology",
+      "cat": "craft",
+      "status": "planned",
+      "summary": "Restore technology with real materials, knowledge, labor and facilities.",
+      "sections": [
+        [
+          "Production",
+          "Mining, quarrying, fuelled workstations, metal processing, smithing and practical salvage are planned."
+        ],
+        [
+          "Infrastructure",
+          "Technology must depend on operating resources and maintenance rather than magical production."
+        ]
+      ],
+      "related": [
+        "work",
+        "skills",
+        "resources",
+        "settlements"
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Resources & gathering",
+      "cat": "craft",
+      "status": "mixed",
+      "summary": "Resources have quantities, locations and supported harvest methods.",
+      "sections": [
+        [
+          "Current gathering",
+          "Basic gathering and renewal foundations provide real materials for work and crafting."
+        ],
+        [
+          "Future resources",
+          "Edible foraging, fish grounds, mining, crop growth and ecological damage expand these foundations."
+        ]
+      ],
+      "related": [
+        "items",
+        "recipes",
+        "food-water",
+        "wildlife"
+      ]
+    },
+    {
+      "id": "government",
+      "title": "Government",
+      "cat": "society",
+      "status": "tested",
+      "summary": "Institutions have charters, offices, procedures and real authority.",
+      "sections": [
+        [
+          "Government versus faction",
+          "Government authority comes from actual rules, offices and permissions, not merely the faction controlling a place."
+        ],
+        [
+          "Different political systems",
+          "Executives, councils, elections, appointments, confirmation, delegation and bounded hereditary selection can compose different forms of government."
+        ],
+        [
+          "Current scope",
+          "Civic choices are tested. Full player political text interaction and comprehensive law remain planned."
+        ]
+      ],
+      "related": [
+        "government-bank",
+        "elections",
+        "law",
+        "factions"
+      ]
+    },
+    {
+      "id": "government-bank",
+      "title": "Government component bank",
+      "cat": "society",
+      "status": "tested",
+      "summary": "18 components in the current government charter bank.",
+      "sections": [
+        [
+          "Composing a government",
+          "A charter requires an explicit foundation, compatible bodies, selection rules, tenure and procedures. Components cannot grant unlimited authority."
+        ],
+        [
+          "Reference",
+          "The table uses descriptive names for the actual components. These are not finished public-facing government presets."
+        ]
+      ],
+      "related": [
+        "government",
+        "elections",
+        "law"
+      ],
+      "table": {
+        "columns": [
+          "Component",
+          "Family"
+        ],
+        "rows": [
+          [
+            "Self Claim",
+            "Foundation"
+          ],
+          [
+            "Historical",
+            "Foundation"
+          ],
+          [
+            "Executive",
+            "Body"
+          ],
+          [
+            "Council",
+            "Body"
+          ],
+          [
+            "Appointment",
+            "Selection"
+          ],
+          [
+            "Election",
+            "Selection"
+          ],
+          [
+            "Hereditary",
+            "Selection"
+          ],
+          [
+            "Delegated",
+            "Selection"
+          ],
+          [
+            "Confirmation",
+            "Selection"
+          ],
+          [
+            "Finite",
+            "Tenure"
+          ],
+          [
+            "Life",
+            "Tenure"
+          ],
+          [
+            "Procedure",
+            "Amendment"
+          ],
+          [
+            "Dissolution",
+            "Amendment"
+          ],
+          [
+            "General",
+            "Policy"
+          ],
+          [
+            "Issuer",
+            "Policy"
+          ],
+          [
+            "Law",
+            "Policy"
+          ],
+          [
+            "Local",
+            "Claim"
+          ],
+          [
+            "Scoped",
+            "Recognition"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "elections",
+      "title": "Elections & leadership",
+      "cat": "society",
+      "status": "tested",
+      "summary": "Real candidates, eligible voters, independent votes and office consent.",
+      "sections": [
+        [
+          "Candidates",
+          "A charter defines the electorate and procedure. Nomination does not imply willingness; supported candidates may stand, refuse or withdraw."
+        ],
+        [
+          "Voting",
+          "Eligible informed voters may choose a candidate or abstain. Accepted autonomy tests demonstrated different votes and an abstention."
+        ],
+        [
+          "After the vote",
+          "A result may create an office offer. The recipient can accept or decline. A deceased candidate cannot take office. Full player-facing political commands remain planned."
+        ]
+      ],
+      "related": [
+        "government",
+        "government-bank",
+        "decision",
+        "law"
+      ]
+    },
+    {
+      "id": "law",
+      "title": "Law, crime & authority",
+      "cat": "society",
+      "status": "planned",
+      "summary": "Local laws, actual evidence and legitimate authority.",
+      "sections": [
+        [
+          "Jurisdictions",
+          "Legal rules, crimes, enforcement and adjudication are separate from political control. Government policy foundations exist, but comprehensive law is planned."
+        ],
+        [
+          "Wrongdoing",
+          "Desperate wrongdoing, illicit taking, coercion and real crime evidence are planned. Suspicion is not proof."
+        ]
+      ],
+      "related": [
+        "government",
+        "factions",
+        "discrimination",
+        "decision"
+      ]
+    },
+    {
+      "id": "factions",
+      "title": "Factions",
+      "cat": "society",
+      "status": "mixed",
+      "summary": "Political groups pursue interests and compete for control.",
+      "sections": [
+        [
+          "Membership and conflict",
+          "Faction conflict foundations and voluntary NPC joining and leaving are tested. Ancestry, religion and location do not automatically determine membership."
+        ],
+        [
+          "Emergent politics",
+          "Autonomous faction founding and collective objectives are planned. Cooperation, rivalry and conquest are possible intended outcomes."
+        ]
+      ],
+      "related": [
+        "organizations",
+        "government",
+        "settlements",
+        "law"
+      ]
+    },
+    {
+      "id": "organizations",
+      "title": "Organizations",
+      "cat": "society",
+      "status": "planned",
+      "summary": "Guilds, businesses, charities and criminal groups with separate goals.",
+      "sections": [
+        [
+          "Different from factions",
+          "An organization can have members, leadership and assets without seeking political control. Affiliations may overlap."
+        ],
+        [
+          "Planned mechanics",
+          "Founding, elections, funding, facilities, contracts and cross-faction operations are planned."
+        ]
+      ],
+      "related": [
+        "factions",
+        "employment",
+        "finance",
+        "government"
+      ]
+    },
+    {
+      "id": "discrimination",
+      "title": "Culture, religion & discrimination",
+      "cat": "society",
+      "status": "planned",
+      "summary": "Individuals can hold distinct beliefs, cultural traditions and prejudices.",
+      "sections": [
+        [
+          "A divided world",
+          "Ancestry, appearance, religion, culture, political allegiance and suspected illness can become sources of hostility or exclusion. Culture, doctrine and belief systems are planned."
+        ],
+        [
+          "Individuals, not stereotypes",
+          "Ancestry does not determine morality. Militant extremists are distinct from wider religious and cultural communities. Discrimination is not proof of guilt or illness."
+        ]
+      ],
+      "related": [
+        "relationships",
+        "law",
+        "factions",
+        "history"
+      ]
+    },
+    {
+      "id": "settlements",
+      "title": "Settlements",
+      "cat": "society",
+      "status": "mixed",
+      "summary": "Places with actual residents, resources and authority.",
+      "sections": [
+        [
+          "Separate relationships",
+          "Settlement territory, faction control, government, property and membership are distinct. Permissions and construction foundations are tested."
+        ],
+        [
+          "Changing communities",
+          "Richer starting populations, productive facilities and autonomous provisioning are planned."
+        ]
+      ],
+      "related": [
+        "camps",
+        "government",
+        "property",
+        "work"
+      ]
+    },
+    {
+      "id": "camps",
+      "title": "Camps & founding",
+      "cat": "society",
+      "status": "tested",
+      "summary": "Establish a personal camp through real decisions and construction.",
+      "sections": [
+        [
+          "Founding",
+          "An independently formed NPC camp goal and actual construction have been demonstrated. The site requires real eligibility and materials."
+        ],
+        [
+          "Cooperation",
+          "Accepting a request to help does not replace legitimate work permission. A camp is not automatically a sovereign faction."
+        ]
+      ],
+      "related": [
+        "settlements",
+        "work",
+        "goals",
+        "property"
+      ]
+    },
+    {
+      "id": "property",
+      "title": "Property, residence & access",
+      "cat": "society",
+      "status": "mixed",
+      "summary": "Ownership, custody, permission and residence are distinct.",
+      "sections": [
+        [
+          "Current foundations",
+          "Settlement and construction permissions constrain supported actions. Inventory tracks physical custody."
+        ],
+        [
+          "Planned depth",
+          "Personal title, homes, lawful transfers and locks and keys are planned. Permission to enter a place is not ownership of its contents."
+        ]
+      ],
+      "related": [
+        "inventory",
+        "settlements",
+        "law",
+        "family"
+      ]
+    },
+    {
+      "id": "economy",
+      "title": "Economy",
+      "cat": "economy",
+      "status": "mixed",
+      "summary": "A finite economy of goods, obligations and independent decisions.",
+      "sections": [
+        [
+          "Current economy",
+          "Barter, value, currency and conserved physical exchange foundations have been accepted."
+        ],
+        [
+          "Future markets",
+          "Negotiated commerce, merchants, prices, employment, caravans and monetary crises are planned."
+        ]
+      ],
+      "related": [
+        "currency",
+        "trade",
+        "finance",
+        "employment"
+      ]
+    },
+    {
+      "id": "currency",
+      "title": "Currency & reserves",
+      "cat": "economy",
+      "status": "tested",
+      "summary": "Money can be a real issuer's promise backed by finite goods.",
+      "sections": [
+        [
+          "Issuing currency",
+          "The tested foundation supports physical bearer instruments with issuer, denomination, terms and reserve references. Issuance requires genuine authority."
+        ],
+        [
+          "Redemption",
+          "Whole-token redemption burns actual notes and transfers an exact supported payout from available reserves. Losing backing does not erase outstanding obligations."
+        ],
+        [
+          "Limits",
+          "No magical wallet, universal exchange rate or guaranteed currency acceptance exists. Market confidence is a planned expansion."
+        ]
+      ],
+      "related": [
+        "economy",
+        "finance",
+        "trade",
+        "government"
+      ]
+    },
+    {
+      "id": "trade",
+      "title": "Barter & merchants",
+      "cat": "economy",
+      "status": "mixed",
+      "summary": "Exchange physical goods through legitimate agreements.",
+      "sections": [
+        [
+          "Tested foundation",
+          "Authenticated exchanges conserve the actual goods. Consent is separate from custody transfer."
+        ],
+        [
+          "Planned commerce",
+          "Negotiated barter, buying, selling, merchant stock, local prices and caravans need additional integration."
+        ]
+      ],
+      "related": [
+        "inventory",
+        "economy",
+        "currency",
+        "organizations"
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Banking & institutional finance",
+      "cat": "economy",
+      "status": "planned",
+      "summary": "Future institutions, treasuries, credit, debt and insolvency.",
+      "sections": [
+        [
+          "Currency versus banking",
+          "Issuer reserves and redemption foundations exist. This is not a complete playable bank or loan market."
+        ],
+        [
+          "Future finance",
+          "Budgets, spending and institutional custody precede planned credit, lending, equity and insolvency. No bank rates or products are claimed here."
+        ]
+      ],
+      "related": [
+        "currency",
+        "economy",
+        "organizations"
+      ]
+    },
+    {
+      "id": "movement",
+      "title": "Movement & travel",
+      "cat": "world",
+      "status": "mixed",
+      "summary": "Travel through persistent terrain, structures and interiors.",
+      "sections": [
+        [
+          "Current foundation",
+          "Outdoor movement, generated terrain, persistent structures and portal traversal are tested."
+        ],
+        [
+          "Future travel",
+          "Richer interior descriptions, hazards, equipment and broader transportation remain planned."
+        ]
+      ],
+      "related": [
+        "perception",
+        "maps",
+        "world",
+        "player-text"
+      ]
+    },
+    {
+      "id": "world",
+      "title": "The living world",
+      "cat": "world",
+      "status": "mixed",
+      "summary": "Time and people continue beyond the player's immediate view.",
+      "sections": [
+        [
+          "Persistence",
+          "World time, scheduled offscreen updates, events and save/restore foundations are tested. Distant people retain meaningful state."
+        ],
+        [
+          "Future geography",
+          "The compressed continent, regional ecology and richer population histories are planned. The website atlas is not the final playable map."
+        ]
+      ],
+      "related": [
+        "movement",
+        "weather",
+        "settlements",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "maps",
+      "title": "Maps & cartography",
+      "cat": "world",
+      "status": "planned",
+      "summary": "Discover places through observation, physical maps and annotations.",
+      "sections": [
+        [
+          "Knowledge-driven navigation",
+          "Printed maps and annotations by players or NPCs are planned. Roads may be inaccessible and maps may be outdated."
+        ],
+        [
+          "Atlas",
+          "The public atlas provides fictional geographic context, not exact game navigation."
+        ]
+      ],
+      "related": [
+        "movement",
+        "knowledge",
+        "media"
+      ]
+    },
+    {
+      "id": "wildlife",
+      "title": "Wildlife & ecology",
+      "cat": "world",
+      "status": "planned",
+      "summary": "Living animals, habitats and finite populations.",
+      "sections": [
+        [
+          "Planned ecology",
+          "Persistent wildlife, hunting, breeding, predation, habitat movement and population decline are planned. Bounded fishing precedes full aquatic ecology."
+        ],
+        [
+          "Human pressure",
+          "Hunting, habitat damage and Kibroth can affect the environment."
+        ]
+      ],
+      "related": [
+        "resources",
+        "food-water",
+        "weather",
+        "kibroth"
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather & environmental hazards",
+      "cat": "world",
+      "status": "planned",
+      "summary": "Climate, water, fire and exposure can shape survival.",
+      "sections": [
+        [
+          "Planned environment",
+          "Seasons, hydrology, contamination, light, fire, clothing and shelter provide physical context."
+        ],
+        [
+          "Future hazards",
+          "Extreme storms, geologic hazards and thermal injury are planned, not currently playable random-event promises."
+        ]
+      ],
+      "related": [
+        "needs",
+        "health",
+        "wildlife",
+        "kibroth"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "History & lore",
+      "cat": "world",
+      "status": "lore",
+      "summary": "A continent transformed by catastrophe, migration, conflict and fragmented memory.",
+      "sections": [
+        [
+          "A fractured Amerigo",
+          "By 2087, prosperity exists beside devastation. Rival powers, scarcity, violent extremism and discrimination shape the world."
+        ],
+        [
+          "Discover the past",
+          "Historical knowledge is incomplete. Public history and the atlas provide context without revealing hidden discoveries."
+        ]
+      ],
+      "related": [
+        "kibroth",
+        "project-ark",
+        "discrimination",
+        "world"
+      ]
+    },
+    {
+      "id": "kibroth",
+      "title": "Kibroth",
+      "cat": "world",
+      "status": "lore",
+      "summary": "The wider biological and ecological catastrophe.",
+      "sections": [
+        [
+          "What the world knows",
+          "Modelo-virus 9D is the historically misunderstood respiratory precursor. Kibroth is the broader threat, not a confirmed single viral species."
+        ],
+        [
+          "Unanswered questions",
+          "The complete research corpus is lost, scattered or inaccessible. Surviving fragments may offer clues, but no guaranteed cure or complete explanation is promised."
+        ]
+      ],
+      "related": [
+        "hollowed",
+        "history",
+        "project-ark",
+        "weather"
+      ]
+    },
+    {
+      "id": "project-ark",
+      "title": "Project Ark",
+      "cat": "world",
+      "status": "lore",
+      "summary": "Distributed survival infrastructure helped preserve habitable parts of Amerigo.",
+      "sections": [
+        [
+          "Protection and decline",
+          "Regional cores, protected agriculture, water treatment and supporting facilities require continuing resources, upkeep and knowledge."
+        ],
+        [
+          "An uneven future",
+          "Some communities retain advanced infrastructure while others lose access to essential services."
+        ]
+      ],
+      "related": [
+        "history",
+        "settlements",
+        "industry",
+        "kibroth"
+      ]
+    }
+  ],
+  "legend": {
+    "tested": "Tested foundation",
+    "mixed": "Partially implemented",
+    "planned": "Planned",
+    "lore": "World lore"
+  },
+  "note": "Tested foundation means an underlying mechanic verified in the simulation, not a released playable feature. Planned content may change. Prototype catalog values are not final balance."
+}
