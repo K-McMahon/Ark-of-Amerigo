@@ -335,7 +335,7 @@ function initThreats(){
  function animal(g,x,y,flip=false){g.save();g.translate(x,y);if(flip)g.scale(-1,1);rect(g,-14,-9,24,10,"#564d3d");rect(g,-12,-11,16,4,"#807561");rect(g,9,-12,8,8,"#514e42");rect(g,14,-8,6,4,"#514e42");rect(g,10,-16,3,5,"#45443b");rect(g,14,-14,2,3,"#45443b");rect(g,15,-10,1,1,"#c7b27e");rect(g,-10,0,3,8,"#45443b");rect(g,5,0,3,8,"#45443b");rect(g,-19,-13,5,3,"#645e4b");rect(g,-16,-10,3,4,"#645e4b");g.restore();}
  function layer(i,a,t,p){if(a<=0)return;if(!art[i])art[i]=background(i);c.save();c.globalAlpha=a;c.drawImage(art[i],0,0);
   if(i===0){for(const [x,y,s,ph] of microDots){rect(c,x+Math.sin(t*.24+ph)*5,y+Math.cos(t*.2+ph)*3,s,s,"#78628f");}micro(c,336,124,47,t);micro(c,423,62,17,t);micro(c,232,187,21,t);}
-  if(i===1){const m=smooth(clamp((p-.52)/.48,0,1));const foot=222,x=337;c.globalAlpha=a*(1-m);human(c,x,foot,4.1,0,0);c.globalAlpha=a*m;hollow(c,x,foot,3);}
+  if(i===1){const m=smooth(clamp((p-.85)/.70,0,1));const foot=222,x=337;c.globalAlpha=a*(1-m);human(c,x,foot,4.1,0,0);c.globalAlpha=a*m;hollow(c,x,foot,3);}
   if(i===2){animal(c,333,203);animal(c,410,219,true);}
   if(i===3){animal(c,327+Math.sin(t*.25)*6,205);animal(c,392,225,true);for(let k=0;k<24;k++){rect(c,(k*47+t*12)%480,(k*29+t*29)%270,1,4,"#a8c8c4");}}
   if(i===4){human(c,287,211,1.3,1,0);human(c,317,220,1.4,2,0);human(c,385,211,1.3,3,0);human(c,416,221,1.4,4,0);}
@@ -344,14 +344,14 @@ function initThreats(){
  }
  let p=0,selected=-1,last=0,active=false,raf=0,t=0,mode=null;
  const isReduced=()=>reduced||reducedQuery.matches;
- function sync(){const rm=isReduced();if(rm!==mode){mode=rm;journey.classList.toggle("threat-static",rm);track.style.transform="";if(rm){slides.forEach(el=>el.removeAttribute("aria-hidden"));caption.textContent="Explore the six threats";}else caption.textContent="Scroll to explore →";}return rm;}
+ function sync(){const rm=isReduced();if(rm!==mode){mode=rm;selected=-1;journey.classList.toggle("threat-static",rm);track.style.transform="";if(rm){slides.forEach(el=>el.removeAttribute("aria-hidden"));caption.textContent="Explore the six threats";}else caption.textContent="Scroll to explore →";}return rm;}
  function position(){const box=journey.getBoundingClientRect(),span=Math.max(1,journey.offsetHeight-stage.offsetHeight);return clamp(-box.top/span*(N-1),0,N-1);}
  function draw(v,time){let low=Math.floor(v),hi=Math.min(N-1,low+1),f=smooth(v-low);c.clearRect(0,0,W,H);layer(low,1,time,v);if(hi!==low)layer(hi,f,time,v);}
  function update(now){raf=0;const rm=sync();if(!active)return;const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!rm){t+=dt;p=position();track.style.transform="translate3d("+(-p*100)+"%,0,0)";const i=Math.round(p);if(i!==selected){selected=i;buttons.forEach((b,k)=>{if(k===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});slides.forEach((el,k)=>el.setAttribute("aria-hidden",String(k!==i)));prev.disabled=i===0;next.disabled=i===N-1;}draw(p,t);raf=requestAnimationFrame(update);}else{p=clamp(p,0,N-1);draw(Math.round(p),0);}}
  function start(){if(!raf)raf=requestAnimationFrame(update);}
  function go(i){i=clamp(i,0,N-1);if(sync()){p=i;slides[i].scrollIntoView({block:"start",behavior:"auto"});draw(i,0);return;}const y=window.scrollY+journey.getBoundingClientRect().top+(journey.offsetHeight-stage.offsetHeight)*i/(N-1);window.scrollTo({top:y,behavior:"smooth"});}
  buttons.forEach((b,i)=>b.addEventListener("click",()=>go(i)));prev.addEventListener("click",()=>go(Math.round(p)-1));next.addEventListener("click",()=>go(Math.round(p)+1));
- $("motion-toggle").addEventListener("click",()=>{active=true;start();});reducedQuery.addEventListener?.("change",()=>{active=true;start();});
+ $("motion-toggle").addEventListener("click",()=>{sync();if(active)start();});reducedQuery.addEventListener?.("change",()=>{sync();if(active)start();});
  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active)start();else last=0;},{rootMargin:"100px"}).observe(journey);else{active=true;start();}
  sync();draw(0,0);
 }
