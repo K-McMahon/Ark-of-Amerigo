@@ -13,3 +13,6 @@
 .trail-document{background:#dfd2aeeF}
 .history-trail .note{color:#f3e6c8}
 @media(max-width:580px){.history-trail{min-height:0;padding:1.5rem 0 2.2rem}.trail-shell{backdrop-filter:none;background:#17372aa6}}
+
+/* Fictional ocean names stay legible as the geographic map pans and zooms. */
+.atlas-water-labels{pointer-events:none;fill:#254c56;font:italic 700 12px Georgia,serif;letter-spacing:.02em;paint-order:stroke;stroke:#b8d2cf;stroke-width:2.4px;stroke-linejoin:round;opacity:.92}@media(max-width:580px){.atlas-water-labels{font-size:10px;stroke-width:1.8px}}
