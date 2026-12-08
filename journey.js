@@ -162,13 +162,13 @@ function render(value,time){
  if(lastIndex!==index){sceneDate.textContent=dates[index];sceneName.textContent=names[index];nav.forEach((el,i)=>{if(i===index)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");});lastIndex=index;}
 }
 function measure(){const b=journey.getBoundingClientRect();return clamp(-b.top/Math.max(1,journey.offsetHeight-innerHeight)*5,0,5);}
-function setMotion(v){reduced=v;document.body.classList.toggle("reduce-motion",v);$("motion-toggle").setAttribute("aria-pressed",String(v));$("motion-state").textContent=v?"off":"on";try{localStorage.setItem("amerigo-reduced",v?"1":"0");}catch{}if(driver){driver.kill();driver=null;}if(!v&&window.gsap&&window.ScrollTrigger){try{gsap.registerPlugin(ScrollTrigger);progressState.p=measure();driver=gsap.to(progressState,{p:5,ease:"none",scrollTrigger:{trigger:journey,start:"top top",end:"bottom bottom",scrub:.55,invalidateOnRefresh:true}});}catch{driver=null;}}target=measure();current=target;render(current,clock);}
+function setMotion(v){reduced=v;document.body.classList.toggle("reduce-motion",v);$("motion-toggle").setAttribute("aria-pressed",String(v));$("motion-state").textContent=v?"off":"on";try{localStorage.setItem("amerigo-reduced",v?"1":"0");}catch{}if(driver){driver.scrollTrigger?.kill();driver.kill();driver=null;}if(!v&&window.gsap&&window.ScrollTrigger){try{gsap.registerPlugin(ScrollTrigger);progressState.p=0;driver=gsap.fromTo(progressState,{p:0},{p:5,ease:"none",scrollTrigger:{trigger:journey,start:"top top",end:"bottom bottom",scrub:.55,invalidateOnRefresh:true}});}catch{driver=null;}}target=measure();current=target;render(current,clock);}
 let saved=null;try{saved=localStorage.getItem("amerigo-reduced");}catch{}
 setMotion(reducedQuery.matches||saved==="1");
 $("motion-toggle").addEventListener("click",()=>setMotion(!reduced));
 reducedQuery.addEventListener?.("change",e=>setMotion(e.matches));
 function tick(now){const elapsed=lastTime?Math.min((now-lastTime)/1000,.05):0;lastTime=now;
- if(visible&&!document.hidden){if(!reduced)clock+=elapsed;target=driver&&!reduced?progressState.p:measure();current=reduced?target:driver?target:mix(current,target,1-Math.exp(-elapsed*12));if(Math.abs(current-target)<.001)current=target;render(current,clock);}
+ if(visible&&!document.hidden){if(!reduced)clock+=elapsed;target=driver&&!reduced?progressState.p:measure();const old=current;current=reduced?target:driver?target:mix(current,target,1-Math.exp(-elapsed*12));if(Math.abs(current-target)<.001)current=target;if(!reduced||Math.abs(old-current)>.001)render(current,clock);}
  requestAnimationFrame(tick);}
 if("IntersectionObserver" in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)render(measure(),clock);},{rootMargin:"200px"}).observe(journey);
 requestAnimationFrame(tick);
@@ -187,7 +187,7 @@ const archive=$("archive"),dateBox=$("archive-dates");let archiveIndex=0;
 history.forEach((h,i)=>{const b=document.createElement("button");b.type="button";b.textContent=h[0];b.addEventListener("click",()=>selectDate(i));dateBox.append(b);});
 function selectDate(i){archiveIndex=clamp(i,0,history.length-1);const h=history[archiveIndex];$("archive-year").textContent=h[0];$("archive-title").textContent=h[1];$("archive-body").textContent=h[2];[...dateBox.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===archiveIndex)));$("archive-prev").disabled=archiveIndex===0;$("archive-next").disabled=archiveIndex===history.length-1;}
 selectDate(0);
-$("open-archive").addEventListener("click",()=>archive.showModal());
+$("open-archive").addEventListener("click",()=>archive.showModal());document.querySelectorAll("[data-archive-open]").forEach(b=>b.addEventListener("click",()=>archive.showModal()));
 $("close-archive").addEventListener("click",()=>archive.close());$("archive-prev").addEventListener("click",()=>selectDate(archiveIndex-1));$("archive-next").addEventListener("click",()=>selectDate(archiveIndex+1));
 archive.addEventListener("click",e=>{if(e.target===archive){const b=archive.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)archive.close();}});
 for(const cv of document.querySelectorAll(".vignette")){const c=cv.getContext("2d");c.imageSmoothingEnabled=false;c.drawImage(scenes[4],160,119,144,88,0,0,144,88);const k=cv.dataset.vignette;if(k==="people"){character(c,35,43,0,0);character(c,68,42,2,0);character(c,101,46,4,0);}else if(k==="memory"){rect(c,25,45,95,32,"#917250");rect(c,27,45,91,3,"#c5a572");poly(c,[[48,51],[68,47],[78,52],[98,48],[98,70],[78,73],[68,69],[48,72]],"#e9dab2");rect(c,73,53,2,19,"#958363");for(let j=0;j<4;j++){rect(c,52,55+j*3,16,1,"#968a6c");rect(c,79,55+j*3,15,1,"#968a6c");}}else{market(c,12,35,40);garden(c,random(11),72,49,67,36);character(c,61,42,3,0);}}
@@ -224,7 +224,7 @@ function startMap(){
   try{if(!window.maplibregl||!maplibregl.supported()){mapFail();return;}
    map=new maplibregl.Map({container:"world-atlas",style:"https://tiles.openfreemap.org/styles/liberty",center:[-96,38],zoom:3,minZoom:2.6,maxZoom:8,maxBounds:[[-138,12],[-52,60]],cooperativeGestures:true,attributionControl:true,renderWorldCopies:false,pitchWithRotate:false,dragRotate:false});
    map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");map.addControl(new maplibregl.ScaleControl({unit:"imperial"}),"bottom-right");
-   map.on("load",()=>{loaded=true;status.hidden=true;
+   map.on("load",()=>{loaded=true;status.hidden=true;$("map-reset").disabled=false;
      // Hide modern place names, business labels and administrative claims; show only fictional settlement markers.
      for(const layer of map.getStyle().layers){if(layer.type==="symbol"||/building|boundary|aeroway/i.test(layer.id)){try{map.setLayoutProperty(layer.id,"visibility","none");}catch{}}}
      places.forEach((p,i)=>{let b=document.createElement("button");b.type="button";b.className="atlas-pin";b.setAttribute("aria-label",p[0]);b.setAttribute("aria-pressed",String(i===selected));const dot=document.createElement("i"),label=document.createElement("span");label.textContent=p[0];b.append(dot,label);b.addEventListener("click",e=>{e.stopPropagation();selectPlace(i);});markers.push(new maplibregl.Marker({element:b,anchor:"center"}).setLngLat([p[2],p[3]]).addTo(map));});
