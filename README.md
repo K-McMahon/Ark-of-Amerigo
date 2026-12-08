@@ -1,12 +1,7 @@
-# Ark of Amerigo
+# Ark of Amerigo — public website
 
-Public website for Spike N Surge's independent game in development.
+The homepage is a continuous pixel-art journey through the public history of Amerigo. Its persistent Canvas2D renderer uses original procedural scene and character illustrations, GSAP ScrollTrigger (with a native animation fallback), and MapLibre GL JS with OpenFreeMap geographic reference data. The atlas is not the final compressed world map. All locations are approximate; Peaceblossom is represented only by a broad region.
 
-- `index.html`: main-game storytelling, historical timeline and interactive atlas.
-- `alpha.html`: planned first playable text RPG alpha.
-- `development.html`: dated progress and milestones.
-- `style.css`: responsive shared design.
+The alpha and development pages remain separate. Illustrations are concept studies, not gameplay. The main game source, private documentation and story spoilers are excluded.
 
-Enable GitHub Pages: Settings → Pages → Deploy from a branch → main / (root). No build tools or external services are required.
-
-The atlas is schematic and the artwork consists of original illustrative website studies, not final game art or gameplay screenshots. Promotional lore is spoiler-conscious. No game source or private repository links are included.
+Deploy from `main` / root on GitHub Pages. No build step or API key is required. GSAP and MapLibre are pinned CDN dependencies; OpenFreeMap and its data providers are credited in the atlas. If the map network or WebGL is unavailable, the settlement index remains available.
