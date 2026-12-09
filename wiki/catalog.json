@@ -35,6 +35,11 @@
       "world",
       "World & exploration",
       "Travel, ecology, maps and lore."
+    ],
+    [
+      "characters",
+      "Characters & Historical Figures",
+      "Meet the authored people who shaped the old world and the survivors who carry its history forward."
     ]
   ],
   "articles": [
@@ -2062,7 +2067,8 @@
         "factions",
         "employment",
         "finance",
-        "government"
+        "government",
+        "character-steve-rodgers"
       ]
     },
     {
@@ -2386,7 +2392,16 @@
         "kibroth",
         "project-ark",
         "discrimination",
-        "world"
+        "world",
+        "character-qadir-al-huradi",
+        "character-madoff-tittler",
+        "character-barry-s-falssman",
+        "character-pritchard-dixon",
+        "character-ken-f-candy",
+        "character-pidel-casshole",
+        "character-okama-bin-haden",
+        "character-gordon-w-shrub",
+        "character-steve-rodgers"
       ]
     },
     {
@@ -2417,7 +2432,10 @@
         "hollowed",
         "history",
         "project-ark",
-        "weather"
+        "weather",
+        "character-madoff-tittler",
+        "character-miriam-voss",
+        "character-ronnie-couchy"
       ]
     },
     {
@@ -2448,8 +2466,420 @@
         "history",
         "settlements",
         "industry",
-        "kibroth"
+        "kibroth",
+        "character-pritchard-dixon",
+        "character-miriam-voss"
       ]
+    },
+    {
+      "id": "character-qadir-al-huradi",
+      "title": "Qadir al-Huradi",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Founder of the Huradist movement.",
+      "sections": [
+        [
+          "Background",
+          "A wandering preacher who began gathering followers in the Levant in 1896. His movement developed into an expansionist religious and military power, demanding submission to its authority."
+        ],
+        [
+          "Role & significance",
+          "His death in 1921 led to succession disputes and the formation of rival kingdoms claiming his legacy. His teachings were compiled into The Final Decree."
+        ]
+      ],
+      "related": [
+        "history",
+        "discrimination"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-madoff-tittler",
+      "title": "Madoff Tittler",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Wartime ruler of the Third Try of Germoney.",
+      "sections": [
+        [
+          "Background",
+          "Led Germoney under the Knotseer regime. Its invasion of neighboring countries in 1939 began the Second World War."
+        ],
+        [
+          "Role & significance",
+          "Under his regime, experimental weapons research expanded, including the wartime Project Kibroth initiative."
+        ]
+      ],
+      "related": [
+        "history",
+        "kibroth"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-barry-s-falssman",
+      "title": "Barry S. Falssman",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Amerigonian president during the aftermath of World War II.",
+      "sections": [
+        [
+          "Background",
+          "His administration authorized Operation Paperweight in 1945, recruiting scientists and engineers from defeated Germoney."
+        ],
+        [
+          "Role & significance",
+          "The initiative formed part of Amerigo's postwar effort to secure scientific knowledge and expertise. Much of the work was classified."
+        ]
+      ],
+      "related": [
+        "history",
+        "kibroth"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-pritchard-dixon",
+      "title": "Pritchard Dixon",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Amerigonian president elected in 1960.",
+      "sections": [
+        [
+          "Background",
+          "Known to political opponents as Tricky Dick Dixon, he defeated Ken F. Candy in the 1960 election."
+        ],
+        [
+          "Role & significance",
+          "His administration confronted the Soviet Onion's growing influence and faced the 1962 confrontation over Cubanana. Project Ark was authorized in 1963."
+        ]
+      ],
+      "related": [
+        "history",
+        "project-ark",
+        "character-ken-f-candy"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-ken-f-candy",
+      "title": "Ken F. Candy",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Candidate in the 1960 Amerigonian presidential election.",
+      "sections": [
+        [
+          "Background",
+          "Candy ran against Pritchard Dixon in the 1960 election and lost."
+        ],
+        [
+          "Role & significance",
+          "His place in the historical record is tied to that election. Further personal details are not established in the public history."
+        ]
+      ],
+      "related": [
+        "history",
+        "character-pritchard-dixon"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-pidel-casshole",
+      "title": "Pidél Cassholé",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Leader of revolutionary Cubanana.",
+      "sections": [
+        [
+          "Background",
+          "Cassholé headed Cubanana's revolutionary administration during the early 1960s."
+        ],
+        [
+          "Role & significance",
+          "Its close military relationship with the Soviet Onion contributed to tensions with Amerigo during the 1962 crisis."
+        ]
+      ],
+      "related": [
+        "history",
+        "character-pritchard-dixon"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-okama-bin-haden",
+      "title": "Okama bin Haden",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Founder of the Ma-Qaerena extremist network.",
+      "sections": [
+        [
+          "Background",
+          "A militant organizer who established an international terrorist network before the 2001 attacks on Amerigo."
+        ],
+        [
+          "Role & significance",
+          "The attacks changed Amerigonian foreign policy and led to the War on Huradi Terror. His organization should not be confused with all adherents of Huradism."
+        ]
+      ],
+      "related": [
+        "history",
+        "character-gordon-w-shrub"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-gordon-w-shrub",
+      "title": "Gordon W. Shrub",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Amerigonian president during the War on Huradi Terror.",
+      "sections": [
+        [
+          "Background",
+          "Following the attacks of September 11, 2001, Shrub declared a global War on Huradi Terror."
+        ],
+        [
+          "Role & significance",
+          "His administration deployed forces overseas and increased financial and military support for New Jeruzillum."
+        ]
+      ],
+      "related": [
+        "history",
+        "character-okama-bin-haden"
+      ],
+      "group": "Historical figures"
+    },
+    {
+      "id": "character-miriam-voss",
+      "title": "Dr. Miriam Voss",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Senior scientist active during the early 1960s.",
+      "sections": [
+        [
+          "Background",
+          "Voss was a senior researcher in New Jeruzillum during a period of intense international tension."
+        ],
+        [
+          "Role & significance",
+          "Her warnings about poorly understood biological research form part of the history surrounding the scientific decisions of the era. The full contents of her research are not public knowledge."
+        ]
+      ],
+      "related": [
+        "history",
+        "kibroth",
+        "project-ark"
+      ],
+      "group": "Scientists & pioneers"
+    },
+    {
+      "id": "character-ronnie-couchy",
+      "title": "Dr. Ronnie Couchy",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Director of the National Institute of Extremely Concerning Things.",
+      "sections": [
+        [
+          "Background",
+          "Couchy led NIECT, an Amerigonian agency responsible for unusual biological threats and emergency scientific research."
+        ],
+        [
+          "Role & significance",
+          "His work became especially relevant as Amerigo reassessed biological security following the 2001 attacks. The details of classified investigations remain outside this public biography."
+        ]
+      ],
+      "related": [
+        "history",
+        "kibroth"
+      ],
+      "group": "Scientists & pioneers"
+    },
+    {
+      "id": "character-steve-rodgers",
+      "title": "Steve Rodgers",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Founder of the Revengers rescue organization.",
+      "sections": [
+        [
+          "Background",
+          "A former emergency worker who spent years helping people escape disasters and collapsing settlements. In 2058, he founded a volunteer rescue organization."
+        ],
+        [
+          "Role & significance",
+          "Inspired by old superhero comics called The Revengers, his organization adopted comic-inspired names and grew into a network of rescue workers, medics, scouts and mechanics."
+        ]
+      ],
+      "related": [
+        "history",
+        "organizations",
+        "character-cap"
+      ],
+      "group": "Notable survivors"
+    },
+    {
+      "id": "character-cap",
+      "title": "Cap",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Veteran Revengers rescue worker and patrol commander.",
+      "sections": [
+        [
+          "Background",
+          "Cap is the name used by an experienced rescue worker who leads a Revengers patrol."
+        ],
+        [
+          "Role & significance",
+          "His role is to direct the crew during emergencies and coordinate its work in dangerous territory. His personal history beyond that is left for discovery."
+        ]
+      ],
+      "related": [
+        "character-steve-rodgers",
+        "character-iron-mang",
+        "character-hawk-guy",
+        "character-brown-recluse"
+      ],
+      "group": "Notable survivors"
+    },
+    {
+      "id": "character-iron-mang",
+      "title": "Iron Mang",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Revengers driver and mechanic.",
+      "sections": [
+        [
+          "Background",
+          "Iron Mang keeps his patrol's aging vehicle running, relying on mechanical skill and salvaged equipment."
+        ],
+        [
+          "Role & significance",
+          "Reliable transportation is essential to rescue work in a world where roads and replacement parts are often scarce."
+        ]
+      ],
+      "related": [
+        "character-cap",
+        "character-hawk-guy",
+        "character-brown-recluse",
+        "industry"
+      ],
+      "group": "Notable survivors"
+    },
+    {
+      "id": "character-hawk-guy",
+      "title": "Hawk-Guy",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Revengers scout.",
+      "sections": [
+        [
+          "Background",
+          "Hawk-Guy specializes in observing terrain and identifying danger for his rescue patrol."
+        ],
+        [
+          "Role & significance",
+          "His work helps the crew assess unfamiliar routes and surroundings while traveling through the ruined world."
+        ]
+      ],
+      "related": [
+        "character-cap",
+        "character-iron-mang",
+        "character-brown-recluse",
+        "perception"
+      ],
+      "group": "Notable survivors"
+    },
+    {
+      "id": "character-brown-recluse",
+      "title": "Brown Recluse",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Revengers medic.",
+      "sections": [
+        [
+          "Background",
+          "A quiet medic who treats injured survivors and coordinates evacuations as part of a Revengers patrol."
+        ],
+        [
+          "Role & significance",
+          "His work helps the crew provide emergency care far from established medical facilities."
+        ]
+      ],
+      "related": [
+        "character-cap",
+        "character-iron-mang",
+        "character-hawk-guy",
+        "medicine"
+      ],
+      "group": "Notable survivors"
+    },
+    {
+      "id": "character-matt-mcmanethal",
+      "title": "Matt McManethal",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Founding member of Peaceblossom Ranch.",
+      "sections": [
+        [
+          "Background",
+          "Matt is a formally educated, widely self-taught man with a love of music. He and his wife Raquel helped establish Peaceblossom Ranch in 2055."
+        ],
+        [
+          "Role & significance",
+          "He helps guide the community and values practical education, independence and the ability to sustain daily life."
+        ]
+      ],
+      "related": [
+        "character-raquel-mcmanethal",
+        "character-kenneth-mcmanethal",
+        "location-peaceblossom-ranch"
+      ],
+      "group": "Founders & community leaders"
+    },
+    {
+      "id": "character-raquel-mcmanethal",
+      "title": "Raquel McManethal",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Founding member of Peaceblossom Ranch.",
+      "sections": [
+        [
+          "Background",
+          "Raquel helped establish Peaceblossom Ranch alongside her husband Matt in 2055. Her background includes psychology."
+        ],
+        [
+          "Role & significance",
+          "She helps guide the community, with particular concern for the well-being of its children and families."
+        ]
+      ],
+      "related": [
+        "character-matt-mcmanethal",
+        "character-kenneth-mcmanethal",
+        "location-peaceblossom-ranch"
+      ],
+      "group": "Founders & community leaders"
+    },
+    {
+      "id": "character-kenneth-mcmanethal",
+      "title": "Kenneth McManethal",
+      "cat": "characters",
+      "status": "lore",
+      "summary": "Peaceblossom founder and survival instructor.",
+      "sections": [
+        [
+          "Background",
+          "Kenneth is Matt's older brother and a survivor of the collapse. He helped establish Peaceblossom Ranch in 2055."
+        ],
+        [
+          "Role & significance",
+          "His experience with survival and combat informs his role in community defense and training. His more personal experiences are left for players to discover."
+        ]
+      ],
+      "related": [
+        "character-matt-mcmanethal",
+        "character-raquel-mcmanethal",
+        "location-peaceblossom-ranch"
+      ],
+      "group": "Founders & community leaders"
     }
   ],
   "legend": {
@@ -2487,6 +2917,10 @@
     "world": {
       "file": "world-16bit.webp",
       "alt": "An explorer overlooking overgrown infrastructure and a distant settlement"
+    },
+    "characters": {
+      "file": "people-16bit.webp",
+      "alt": "Three survivors in a settlement"
     }
   }
 }
