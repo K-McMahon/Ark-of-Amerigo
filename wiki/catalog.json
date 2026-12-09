@@ -2695,10 +2695,10 @@
     },
     {
       "id": "character-steve-rodgers",
-      "title": "Steve Rodgers",
+      "title": "Steve Rodgers (Cap)",
       "cat": "characters",
       "status": "lore",
-      "summary": "Founder of the Revengers rescue organization.",
+      "summary": "Founder of the Revengers rescue organization and veteran patrol commander.",
       "sections": [
         [
           "Background",
@@ -2707,33 +2707,15 @@
         [
           "Role & significance",
           "Inspired by old superhero comics called The Revengers, his organization adopted comic-inspired names and grew into a network of rescue workers, medics, scouts and mechanics."
+        ],
+        [
+          "Known as Cap",
+          "Cap is Steve Rodgers' field nickname. As a veteran rescue worker and patrol commander, he directs his crew during emergencies and coordinates rescue work in dangerous territory."
         ]
       ],
       "related": [
         "history",
         "organizations",
-        "character-cap"
-      ],
-      "group": "Notable survivors"
-    },
-    {
-      "id": "character-cap",
-      "title": "Cap",
-      "cat": "characters",
-      "status": "lore",
-      "summary": "Veteran Revengers rescue worker and patrol commander.",
-      "sections": [
-        [
-          "Background",
-          "Cap is the name used by an experienced rescue worker who leads a Revengers patrol."
-        ],
-        [
-          "Role & significance",
-          "His role is to direct the crew during emergencies and coordinate its work in dangerous territory. His personal history beyond that is left for discovery."
-        ]
-      ],
-      "related": [
-        "character-steve-rodgers",
         "character-iron-mang",
         "character-hawk-guy",
         "character-brown-recluse"
@@ -2757,7 +2739,7 @@
         ]
       ],
       "related": [
-        "character-cap",
+        "character-steve-rodgers",
         "character-hawk-guy",
         "character-brown-recluse",
         "industry"
@@ -2781,7 +2763,7 @@
         ]
       ],
       "related": [
-        "character-cap",
+        "character-steve-rodgers",
         "character-iron-mang",
         "character-brown-recluse",
         "perception"
@@ -2805,7 +2787,7 @@
         ]
       ],
       "related": [
-        "character-cap",
+        "character-steve-rodgers",
         "character-iron-mang",
         "character-hawk-guy",
         "medicine"
