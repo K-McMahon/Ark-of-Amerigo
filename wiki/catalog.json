@@ -1359,12 +1359,24 @@
       "summary": "Living humans severely affected by the Hunger, not the undead.",
       "sections": [
         [
-          "What is known",
-          "The Hunger is a delayed condition affecting appetite and behavior. Not everyone exposed suffers the same fate."
+          "The first Hollowed",
+          "In 2023, physicians and relief workers began documenting a disturbing condition known as the Hunger. Some people who survived the initial outbreak, along with people who fell ill later, developed unusual cravings and changes in behavior. Those who experienced the most severe physical and mental deterioration became known as the Hollowed. They are living human beings, not the resurrected dead."
+        ],
+        [
+          "A body that no longer works the same way",
+          "As the Hunger progresses, familiar food may no longer provide lasting nourishment. A person can eat and still waste away. Physicians suspected that the condition alters the way the body recognizes and processes food, but they never established exactly why. Skin deteriorates, muscles waste or change, posture becomes distorted and the face gradually loses its familiar appearance."
+        ],
+        [
+          "Surviving beyond a normal lifetime",
+          "Despite their deteriorating bodies, some advanced Hollowed have endured for decades in the broken world. Ordinary aging appears to lose its usual hold on them. Some of those encountered in 2087 may have lived through the original outbreak in 2020. This does not make them immortal: they can still succumb to starvation or fatal injuries, and there is no established immunity to harsh environmental conditions."
+        ],
+        [
+          "Losing themselves to the Hunger",
+          "Deprivation brings more than an empty stomach. As the craving intensifies, sufferers may become restless, unable to sleep, increasingly agitated and less able to think clearly. In severe cases, desperation gives way to bouts of manic rage and violence. The longer the Hunger goes unanswered, the harder it becomes to resist. Some fight to retain control; others become consumed by the need to feed."
         ],
         [
           "Threat gameplay",
-          "Progression, feeding, group behavior and exposure consequences are planned. Kibroth's underlying nature remains unresolved."
+          "The Hollowed are an enduring danger in ruined cities, forests and abandoned settlements. Their individual behavior, feeding, progression and exposure mechanics remain in development. The history described here establishes the setting, not fixed gameplay rules."
         ]
       ],
       "related": [
