@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-25",
   "categories": [
     [
       "people",
@@ -1161,7 +1161,7 @@
       "sections": [
         [
           "Physical media",
-          "Planned records include books, journals, magazines, photographs and electronic formats requiring appropriate devices."
+          "Planned records include books, journals, magazines, photographs and electronic formats requiring appropriate devices. Books, journals, letters and maps have separate physical item definitions. Their contents and interactions depend on the associated knowledge and media systems."
         ],
         [
           "Learning and authorship",
@@ -1303,7 +1303,7 @@
         ],
         [
           "Limits",
-          "Real resources, conditions and opportunities matter; the presence of a doctor alone does not heal anyone."
+          "Real resources, conditions and opportunities matter; the presence of a doctor alone does not heal anyone. Medical supplies will enter the catalog alongside supported production and treatment systems."
         ]
       ],
       "related": [
@@ -1325,7 +1325,7 @@
         ],
         [
           "Future equipment",
-          "More gear and protection effects will be added as the game develops."
+          "More gear and protection effects will be added as the game develops. Fishing and defensive equipment have catalog entries. These entries do not establish additional equipment slots or supported equipment actions."
         ]
       ],
       "related": [
@@ -1347,13 +1347,14 @@
         ],
         [
           "Catalog limits",
-          "No finished weapon statistics or ammunition catalog are asserted here."
+          "Defensive Ranged Equipment and Defensive Ammunition are separate physical item definitions. Their inclusion does not establish combat or firing functionality."
         ]
       ],
       "related": [
         "combat",
         "equipment",
-        "skills"
+        "skills",
+        "items"
       ]
     },
     {
@@ -1405,7 +1406,7 @@
         ],
         [
           "Scarcity",
-          "Freshness, preservation and contamination can influence survival. Prototype food and water items exist, but comprehensive consumption is not yet integrated."
+          "Raw ingredients, prepared food, water, crops and planting materials have separate entries in the item catalog. Consumption, contamination, freshness and agricultural activities depend on their associated gameplay systems."
         ]
       ],
       "related": [
@@ -1424,7 +1425,7 @@
       "sections": [
         [
           "Current foundation",
-          "Stacks, equipment and conserved transfers are tested. Moving goods does not duplicate them."
+          "Stacks, equipment and conserved transfers are tested. Moving goods does not duplicate them. The item catalog distinguishes physical item types from the activities associated with them."
         ],
         [
           "In development",
@@ -1442,12 +1443,28 @@
       "id": "items",
       "title": "Item catalog",
       "cat": "craft",
-      "status": "tested",
-      "summary": "All 27 fixed physical item definitions in the current prototype.",
+      "status": "mixed",
+      "summary": "Browse 51 physical item definitions in the Alpha catalogue design, covering natural resources, food, water, tools, clothing, crafting materials, equipment and written records.",
       "sections": [
         [
           "Reading the catalog",
-          "Maximum stack values come directly from the item definitions. A listed item does not establish every intended use or final balance value."
+          "Each item has a maximum stack size, which determines how many units can occupy a single inventory stack. These limits represent game units rather than weight, volume or serving sizes."
+        ],
+        [
+          "Food, water and farming",
+          "Raw ingredients, prepared supplies, crops and planting materials have distinct item identities. An item's name does not guarantee that it is safe to consume or that its associated harvesting, cooking or farming activity is available."
+        ],
+        [
+          "Materials and production",
+          "Natural resources, fuel, refined materials and components form the catalog's material foundation. Recipes and production activities are documented separately."
+        ],
+        [
+          "Records and equipment",
+          "Books, journals, letters, maps, keys and defensive supplies are represented as physical items. Their presence in the catalog does not establish reading, writing, unlocking or combat functionality."
+        ],
+        [
+          "Medical supplies",
+          "Medical supplies will be added when their corresponding production and treatment systems support them."
         ],
         [
           "Artwork",
@@ -1458,7 +1475,11 @@
         "inventory",
         "recipes",
         "equipment",
-        "food-water"
+        "food-water",
+        "resources",
+        "media",
+        "maps",
+        "medicine"
       ],
       "table": {
         "columns": [
@@ -1629,6 +1650,150 @@
             "Clothing",
             "1",
             "Clothing"
+          ],
+          [
+            "Huckleberries",
+            "Resource",
+            "10",
+            "Wild berries"
+          ],
+          [
+            "Raw Venison",
+            "Resource",
+            "5",
+            "Raw deer meat"
+          ],
+          [
+            "Deer Hide",
+            "Resource",
+            "5",
+            "Animal hide"
+          ],
+          [
+            "Raw Trout",
+            "Resource",
+            "5",
+            "Unprepared freshwater fish"
+          ],
+          [
+            "Raw Perch",
+            "Resource",
+            "5",
+            "Unprepared freshwater fish"
+          ],
+          [
+            "Fishing Rod",
+            "Tool",
+            "1",
+            "Fishing equipment"
+          ],
+          [
+            "Fishing Bait",
+            "Supply",
+            "10",
+            "Fishing supply"
+          ],
+          [
+            "Potato",
+            "Crop",
+            "10",
+            "Harvested crop"
+          ],
+          [
+            "Seed Potato",
+            "Seed",
+            "10",
+            "Planting material"
+          ],
+          [
+            "Raw Water",
+            "Supply",
+            "10",
+            "Untreated water"
+          ],
+          [
+            "Cooked Venison",
+            "Supply",
+            "5",
+            "Prepared deer meat"
+          ],
+          [
+            "Cooked Trout",
+            "Supply",
+            "5",
+            "Prepared fish"
+          ],
+          [
+            "Preserved Fish",
+            "Supply",
+            "5",
+            "Preserved fish supply"
+          ],
+          [
+            "Iron Ore",
+            "Resource",
+            "20",
+            "Unrefined mineral resource"
+          ],
+          [
+            "Charcoal",
+            "Material",
+            "20",
+            "Fuel material"
+          ],
+          [
+            "Refined Iron",
+            "Material",
+            "10",
+            "Refined metal"
+          ],
+          [
+            "Iron Fasteners",
+            "Material",
+            "20",
+            "Metal components"
+          ],
+          [
+            "Book",
+            "Media",
+            "1",
+            "Bound written material"
+          ],
+          [
+            "Journal",
+            "Media",
+            "1",
+            "Personal record item"
+          ],
+          [
+            "Letter",
+            "Media",
+            "1",
+            "Correspondence item"
+          ],
+          [
+            "Map",
+            "Media",
+            "1",
+            "Geographic record item"
+          ],
+          [
+            "Key",
+            "Item",
+            "1",
+            "Physical key"
+          ],
+          [
+            "Defensive Ranged Equipment",
+            "Gear",
+            "1",
+            "Defensive equipment item"
+          ],
+          [
+            "Defensive Ammunition",
+            "Supply",
+            "10",
+            "Defensive supply"
           ]
         ],
         "images": [
@@ -1658,7 +1823,31 @@
           "clothing.baseball-cap",
           "clothing.beanie",
           "clothing.sneakers",
-          "clothing.shoes"
+          "clothing.shoes",
+          "resource.huckleberry",
+          "resource.raw-venison",
+          "resource.deer-hide",
+          "resource.raw-trout",
+          "resource.raw-perch",
+          "tool.fishing-rod",
+          "supply.fishing-bait",
+          "crop.potato",
+          "seed.potato",
+          "supply.raw-water",
+          "supply.cooked-venison",
+          "supply.cooked-trout",
+          "supply.preserved-fish",
+          "resource.iron-ore",
+          "material.charcoal",
+          "material.refined-iron",
+          "material.iron-fasteners",
+          "media.book",
+          "media.journal",
+          "media.letter",
+          "media.map",
+          "item.key",
+          "gear.defensive-ranged",
+          "supply.defensive-ammunition"
         ]
       }
     },
@@ -1675,7 +1864,7 @@
         ],
         [
           "Reference",
-          "Quantities below are current prototype values, not final recipe balance."
+          "Quantities below are current prototype values, not final recipe balance. An item appearing in the catalog does not mean that a recipe exists for producing it."
         ]
       ],
       "related": [
@@ -2323,7 +2512,8 @@
       "related": [
         "movement",
         "knowledge",
-        "media"
+        "media",
+        "items"
       ]
     },
     {
